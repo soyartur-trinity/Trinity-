@@ -1555,6 +1555,10 @@
   window.addEventListener('pointerdown', primerToque, { passive: true, capture: true });
   window.addEventListener('touchstart', primerToque, { passive: true, capture: true });
   window.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') primerToque(e); }, { capture: true });
+  // En el teléfono y la tablet, el permiso de sonar llega al soltar el dedo: ahí se reanuda el oído abierto al apoyarlo
+  ['pointerup', 'touchend', 'click'].forEach(ev => window.addEventListener(ev, () => {
+    if (AC && AC.state === 'suspended' && !document.hidden) AC.resume();
+  }, { passive: true, capture: true }));
 
   const TOQUES = ['mousedown', 'click', 'keydown', 'touchstart', 'pointerdown', 'pointerup', 'touchend', 'mouseup'];
   ['mousedown', 'click', 'keydown', 'touchstart', 'touchmove', 'wheel', 'scroll', 'pointerdown'].forEach(ev => {

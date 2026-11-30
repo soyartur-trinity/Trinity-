@@ -22,10 +22,16 @@
       var args = Array.prototype.slice.call(arguments);
       var c = new (Function.prototype.bind.apply(Original, [null].concat(args)))();
       contextos.push(c);
+      c.__quiere = true;           // el portal lo creó para sonar
       if (silencio) suspender.call(c);
       c.resume = function () {
+        c.__quiere = true;
         if (silencio) return Promise.resolve();
         return reanudar.call(c);
+      };
+      c.suspend = function () {    // el portal lo calla a propósito (al ocultarse la página)
+        c.__quiere = false;
+        return suspender.call(c);
       };
       c.addEventListener('statechange', function () { avisar(); });
       return c;
@@ -55,6 +61,18 @@
         avisar();
       }
     };
+
+    /* En el teléfono y la tablet, el permiso de sonar llega al soltar el dedo, no al apoyarlo.
+       Los portales que encienden su sonido al apoyar (pointerdown) creaban un contexto que quedaba
+       suspendido y callaban. Al soltar, se reanuda lo que el portal quiso encender; en la computadora
+       el contexto ya suena y esto no hace nada. */
+    var desbloquear = function () {
+      if (silencio || document.hidden) return;
+      contextos.forEach(function (c) { if (c.state === 'suspended' && c.__quiere) reanudar.call(c); });
+    };
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (t) {
+      window.addEventListener(t, desbloquear, { capture: true, passive: true });
+    });
   }
 
   /* ── 2 · Rutas: el portal anterior se deduce del nombre del archivo ── */
