@@ -124,8 +124,61 @@
             .hint           { animation: none; opacity: 0.3; }
         }
     </style>
+<style>
+  /* Cabecera: el nombre del portal y su libro, como en los libros 10 a 12 */
+  .cabecera {
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + 5.5vh);
+    transform:translateX(-50%);
+    width:max-content; max-width:92vw; margin:0; padding:0; text-align:center;
+    z-index:60; pointer-events:none; animation:none; opacity:1;
+    font-family:Georgia, 'Times New Roman', serif; text-transform:none;
+  }
+  .cabecera .titulo {
+    position:static; margin:0; transform:none; animation:none; opacity:1;
+    font-size:clamp(16px, 4.8vw, 30px); font-weight:bold; font-style:normal;
+    letter-spacing:clamp(0.14em, 1.1vw, 0.38em); padding-left:clamp(0.14em, 1.1vw, 0.38em);
+    line-height:1.45; text-wrap:balance;
+    color:rgba(246,246,250,0.92); text-shadow:0 0 30px rgba(210,210,255,0.3);
+  }
+  .cabecera .subtitulo {
+    position:static; transform:none; animation:none; opacity:1;
+    margin:0.6em 0 0; font-size:clamp(11px, 2.9vw, 15px); font-weight:normal; line-height:1.45;
+    letter-spacing:0.3em; padding-left:0.3em; font-style:italic; color:rgba(225,225,235,0.5);
+  }
+  .cabecera .subtitulo span { white-space:nowrap; }
+  @media (max-width: 600px) {
+    /* en el teléfono, debajo del parlante */
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + max(5.5vh, 64px)); }
+    .cabecera .titulo { letter-spacing:0.16em; padding-left:0.16em; }
+    .cabecera .subtitulo { letter-spacing:0.12em; padding-left:0.12em; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + 10px); max-width:calc(100vw - 150px); }
+    .cabecera .titulo { font-size:17px; letter-spacing:0.2em; padding-left:0.2em; }
+    .cabecera .subtitulo { display:none; }
+  }
+
+  /* Lugar para la cabecera */
+  .dimension-text:nth-child(1) { margin-top:max(0px, calc(var(--cab, 120px) + 14px - 12vh)); }
+</style>
 </head>
 <body>
+  <div class="cabecera">
+    <div class="titulo">EL TABLERO INFINITO</div>
+    <div class="subtitulo"><span>Libro 3 · El Juego Sin Jugador</span><span class="sep"> · </span><span class="num">Portal 18</span></div>
+  </div>
+  <script>
+  /* La altura de la cabecera (--cab), para que el portal le haga lugar */
+  (function () {
+    var c = document.querySelector('.cabecera');
+    function medir() { document.documentElement.style.setProperty('--cab', Math.ceil(c.getBoundingClientRect().bottom) + 'px'); }
+    function todo() { medir(); }
+    medir(); addEventListener('resize', todo);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', todo); else todo();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(todo);
+  })();
+  </script>
+
     <div class="infinite-board">
         <div class="board-square" style="left: 100px; top: 100px; --x: 1; --y: 1; --z: 0;"></div>
         <div class="board-square" style="left: 200px; top: 100px; --x: 2; --y: 1; --z: 1;"></div>
