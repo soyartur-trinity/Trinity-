@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<title>Portal 87 · El Ojo Que Se Escribe al Mirar — Trinity Infinito</title>
+<link rel="icon" href="../../assets/icono/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icono/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icono/icono-180.png">
+<script src="../umbral.js"></script>
+<!-- Portal 87, Libro 13 (noviembre de 2026). Convoca al Libro 5 (La Muerte de la Muerte) y al 6 (El Amor Sin Causa).
+     Imagen: las trayectorias de la mirada (Yarbus, 1967). El ojo no recorre una imagen de corrido: salta
+     (sacadas) y se detiene (fijaciones), y el dibujo de esos saltos y pausas revela lo que mira. Aquí la
+     mirada recorre una figura que nadie dibujó, y su trazo la escribe: el anillo de fuego de Shiva, la
+     roseta del amor, la llama del centro. Cada trazo arde, se vuelve ceniza y de la ceniza suben chispas
+     (el río, el fuego, el fénix del Libro 5); donde la mirada se demora, florece una roseta que dura más
+     (el amor sin causa del Libro 6). No hay ningún ojo dibujado: solo el acto de mirar.
+     Al tocar, la mirada salta adonde tocas; si dejas el dedo, se queda y florece.
+     Sonido: cada fijación, un cuenco (parciales inarmónicos, el Bardo del 31); cada sacada, un roce;
+     el fuego crepita; cada roseta abre un acorde que respira, sobre un OM grave. -->
+<style>html{background-color:#07030a}</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:radial-gradient(ellipse at 50% 48%, #1a0a16 0%, #0c050d 55%, #050206 100%);
+    background-color:#07030a; color:#fff; font-family:Georgia, 'Times New Roman', serif;
+    overflow:hidden; height:100vh; height:100dvh;
+    cursor:none; -webkit-tap-highlight-color:transparent; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  #lienzo { position:fixed; inset:0; display:block; }
+  .cabecera {
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + 5.5vh); transform:translateX(-50%);
+    width:max-content; max-width:92vw; text-align:center; z-index:60; pointer-events:none;
+  }
+  .titulo {
+    font-size:clamp(16px, 4.8vw, 30px); font-weight:bold;
+    letter-spacing:clamp(0.14em, 1.1vw, 0.38em); padding-left:clamp(0.14em, 1.1vw, 0.38em);
+    line-height:1.45; text-wrap:balance; color:rgba(255,228,214,0.93); text-shadow:0 0 30px rgba(255,90,60,0.4);
+  }
+  .subtitulo {
+    margin-top:0.6em; font-size:clamp(11px, 2.9vw, 15px); line-height:1.45;
+    letter-spacing:0.3em; padding-left:0.3em; font-style:italic; color:rgba(255,190,170,0.55);
+  }
+  .subtitulo span { white-space:nowrap; }
+  .frases {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 17vh); transform:translateX(-50%);
+    width:88vw; max-width:600px; height:4.6em; text-align:center; pointer-events:none;
+  }
+  .frase {
+    position:absolute; left:0; right:0; top:0;
+    font-size:clamp(15px, 4.1vw, 20px); line-height:1.55; font-style:italic;
+    color:rgba(255,236,226,0.94); text-shadow:0 0 18px rgba(255,90,90,0.45);
+    opacity:0; animation:frase 40s ease-in-out infinite;
+  }
+  .frase.f2 { animation-delay:10s; } .frase.f3 { animation-delay:20s; } .frase.f4 { animation-delay:30s; }
+  @keyframes frase {
+    0% { opacity:0; transform:translateY(6px); } 3.5% { opacity:1; transform:translateY(0); }
+    22% { opacity:1; transform:translateY(0); } 25% { opacity:0; transform:translateY(-4px); } 100% { opacity:0; }
+  }
+  .hint {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 50px); transform:translateX(-50%);
+    width:max-content; max-width:88vw; text-align:center; font-size:clamp(12px, 3.2vw, 14px); letter-spacing:1px;
+    color:rgba(255,232,222,0.88); animation:invita 3.4s infinite ease-in-out; pointer-events:none; transition:opacity 1.4s ease;
+  }
+  .hint.oculto { animation:none; opacity:0; }
+  @keyframes invita { 0%,100% { opacity:0.45; } 50% { opacity:0.95; } }
+  .infinito {
+    position:fixed; bottom:calc(env(safe-area-inset-bottom, 0px) + 14px); right:22px;
+    font-size:30px; text-decoration:none; z-index:20; cursor:pointer;
+    color:rgba(255,170,150,0.45); transition:color 1s ease, text-shadow 1s ease;
+  }
+  .infinito:hover, .infinito:focus-visible, body.escrito .infinito { color:rgba(255,232,222,0.95); text-shadow:0 0 18px rgba(255,110,120,0.6); outline:none; }
+  @media (max-width: 600px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + max(5.5vh, 64px)); }
+    .titulo { letter-spacing:0.16em; padding-left:0.16em; }
+    .subtitulo { letter-spacing:0.12em; padding-left:0.12em; }
+    .subtitulo .sep { display:none; } .subtitulo .num { display:block; margin-top:0.25em; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 14vh); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + 10px); max-width:calc(100vw - 150px); }
+    .titulo { font-size:17px; letter-spacing:0.2em; padding-left:0.2em; }
+    .subtitulo { display:none; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 40px); height:3.4em; } .frase { font-size:14px; }
+    .hint { bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; }
+    .frases { height:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 11vh); }
+    .frase { position:static; opacity:0.92; margin-bottom:0.4em; font-size:clamp(13px, 3.6vw, 18px); }
+    .hint { opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="cabecera">
+    <div class="titulo">EL OJO QUE SE ESCRIBE AL MIRAR</div>
+    <div class="subtitulo"><span>Libro 13 · El Libro Que Se Escribe al Ser Observado</span><span class="sep"> · </span><span class="num">Portal 87</span></div>
+  </div>
+  <div class="frases" aria-live="off">
+    <p class="frase f1">Donde miras, algo arde; donde te demoras, algo florece</p>
+    <p class="frase f2">La mirada deja huella, y la huella dibuja a quien mira</p>
+    <p class="frase f3">Lo que se consume bajo tus ojos vuelve como luz</p>
+    <p class="frase f4">Ver sin pedir nada es la forma más antigua del amor</p>
+  </div>
+  <div class="hint" id="hint">( toca: la mirada salta adonde tocas; si te quedas, florece )</div>
+  <a class="infinito" href="L_13-Nodo4.html" aria-label="Siguiente portal">∞</a>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lienzo = document.getElementById('lienzo');
+  const g = lienzo.getContext('2d');
+  let W, H, dpr, CX, CY, R;
+  // las variables del sonido van arriba: la mirada empieza a sonar antes de que el guion termine
+  let ctx = null, master, verb, fuegoG, ruidoBuf;
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+    lienzo.style.width = W + 'px'; lienzo.style.height = H + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cab = document.querySelector('.cabecera').getBoundingClientRect().bottom;
+    const fra = document.querySelector('.frases').getBoundingClientRect().top;
+    CX = W / 2; CY = (cab + fra) / 2;
+    R = Math.max(70, Math.min(W * 0.44, (fra - cab) / 2 - 14));
+  }
+
+  /* ---------------- La figura que nadie dibujó --------------------------------------------------
+     Puntos de interés de una imagen invisible: el anillo (Shiva), la roseta de cinco pétalos (el amor),
+     la llama del centro. La mirada elige casi siempre alguno de ellos, como el ojo elige lo que importa. */
+  function interes() {
+    const u = Math.random();
+    if (u < 0.5) {                                    // el anillo
+      const a = Math.random() * Math.PI * 2, r = R * (0.92 + (Math.random() - 0.5) * 0.05);
+      return [CX + Math.cos(a) * r, CY + Math.sin(a) * r];
+    } else if (u < 0.82) {                            // la roseta
+      const a = Math.random() * Math.PI * 2, r = R * 0.62 * Math.abs(Math.cos(2.5 * a)) + R * 0.04;
+      return [CX + Math.cos(a) * r, CY + Math.sin(a) * r];
+    } else if (u < 0.96) {                            // la llama
+      const t = Math.random(), r = R * 0.16 * (1 - t), a = (Math.random() - 0.5) * 2;
+      return [CX + Math.sin(a) * r, CY + R * 0.12 - t * R * 0.34];
+    }
+    return [CX + (Math.random() - 0.5) * R * 2.2, CY + (Math.random() - 0.5) * R * 2.2];
+  }
+
+  // La mirada: sacadas rápidas y fijaciones
+  const mirada = { x: 0, y: 0, de: null, a: null, t0: 0, dur: 0, fija: true, finT: 0 };
+  let trazos = [], fijaciones = [], chispas = [], rosetas = [];
+  let T = 0, ultimo = 0, toque = null, escrito = false, cuentaRosetas = 0;
+
+  function saltar(x, y, rapida) {
+    mirada.de = [mirada.x, mirada.y]; mirada.a = [x, y];
+    mirada.t0 = T; mirada.dur = rapida ? 0.05 : 0.04 + Math.hypot(x - mirada.x, y - mirada.y) / 9000;
+    mirada.fija = false;
+    sacada(Math.hypot(x - mirada.x, y - mirada.y));
+  }
+  function fijar(duracion) {
+    mirada.fija = true; mirada.finT = T + duracion;
+    fijaciones.push({ x: mirada.x, y: mirada.y, t: T, r: 2, dur: 0 });
+    if (fijaciones.length > 700) fijaciones.shift();
+    cuenco(mirada.x, mirada.y);
+  }
+
+  function paso(dt) {
+    if (!mirada.fija) {
+      const u = Math.min(1, (T - mirada.t0) / mirada.dur);
+      const nx = mirada.de[0] + (mirada.a[0] - mirada.de[0]) * u, ny = mirada.de[1] + (mirada.a[1] - mirada.de[1]) * u;
+      trazos.push({ x1: mirada.x, y1: mirada.y, x2: nx, y2: ny, t: T });
+      mirada.x = nx; mirada.y = ny;
+      // a veces, sola, la mirada se demora (y florece)
+      if (u >= 1) fijar(toque ? 9999 : Math.random() < 0.04 ? 1.5 + Math.random() : 0.12 + Math.random() * 0.28);
+    } else {
+      const f = fijaciones[fijaciones.length - 1];
+      if (f) { f.dur = T - f.t; f.r = 2 + Math.min(16, f.dur * 9); }
+      // si la mirada se demora, florece
+      if (f && f.dur > 1.3 && !f.florecio) { f.florecio = true; florecer(f.x, f.y); }
+      if (!toque && T >= mirada.finT) { const [x, y] = interes(); saltar(x, y); }
+    }
+    if (trazos.length > 3200) trazos.splice(0, trazos.length - 3200);
+  }
+
+  function florecer(x, y) {
+    rosetas.push({ x, y, t: T, r: R * (0.12 + Math.random() * 0.1), giro: Math.random() * Math.PI });
+    if (rosetas.length > 14) rosetas.shift();
+    cuentaRosetas++;
+    if (!escrito && cuentaRosetas >= 6) escribir();
+    acordeRoseta(x);
+  }
+
+  // color del trazo según su edad: blanco, fuego, brasa, ceniza
+  function colorEdad(e) {
+    if (e < 0.6) return [255, 244, 220, 0.95];
+    if (e < 3) { const k = (e - 0.6) / 2.4; return [255, 200 - 120 * k, 120 - 90 * k, 0.9 - 0.2 * k]; }
+    if (e < 9) { const k = (e - 3) / 6; return [255 - 135 * k, 80 + 30 * k, 30 + 80 * k, 0.7 - 0.45 * k]; }
+    if (e < 70) { const k = (e - 9) / 61; return [150 - 30 * k, 112, 118, 0.36 * (1 - k)]; }
+    return null;
+  }
+
+  function cuadro(ms) {
+    const dt = Math.min(0.05, (ms - ultimo) / 1000 || 0.016); ultimo = ms; T += dt;
+    paso(dt);
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = 'lighter';
+
+    // las rosetas: florecen despacio y duran más que el fuego
+    for (const r of rosetas) {
+      const e = T - r.t, k = Math.min(1, e / 3) * Math.max(0, 1 - Math.max(0, e - 30) / 14);
+      if (k <= 0) continue;
+      for (let i = 0; i < 6; i++) {
+        const a = r.giro + i * Math.PI / 3 + e * 0.05;
+        const ox = r.x + Math.cos(a) * r.r * 0.5 * k, oy = r.y + Math.sin(a) * r.r * 0.5 * k;
+        g.strokeStyle = `rgba(255,120,170,${(0.32 * k).toFixed(3)})`; g.lineWidth = 1.1;
+        g.beginPath(); g.arc(ox, oy, r.r * 0.5 * k, 0, Math.PI * 2); g.stroke();
+      }
+      const h = g.createRadialGradient(r.x, r.y, 0, r.x, r.y, r.r * 1.1);
+      h.addColorStop(0, `rgba(255,150,190,${(0.18 * k).toFixed(3)})`); h.addColorStop(1, 'rgba(255,80,140,0)');
+      g.fillStyle = h; g.beginPath(); g.arc(r.x, r.y, r.r * 1.1, 0, Math.PI * 2); g.fill();
+    }
+
+    // las sacadas: líneas finas que arden y se apagan
+    g.lineCap = 'round';
+    let i0 = 0;
+    for (let i = 0; i < trazos.length; i++) {
+      const s = trazos[i], c = colorEdad(T - s.t);
+      if (!c) { i0 = i + 1; continue; }
+      g.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3].toFixed(3)})`;
+      g.lineWidth = T - s.t < 3 ? 1.3 : 0.8;
+      g.beginPath(); g.moveTo(s.x1, s.y1); g.lineTo(s.x2, s.y2); g.stroke();
+    }
+    if (i0) trazos.splice(0, i0);
+
+    // las fijaciones: círculos, más grandes cuanto más se detuvo la mirada (como en los registros de Yarbus)
+    for (let i = fijaciones.length - 1; i >= 0; i--) {
+      const f = fijaciones[i], c = colorEdad(T - f.t - f.dur);
+      if (!c) { fijaciones.splice(i, 1); continue; }
+      g.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${(c[3] * 0.9).toFixed(3)})`;
+      g.lineWidth = 1;
+      g.beginPath(); g.arc(f.x, f.y, f.r, 0, Math.PI * 2); g.stroke();
+      // de la ceniza suben chispas
+      const e = T - f.t - f.dur;
+      if (e > 8 && e < 8 + dt && Math.random() < 0.7) for (let k = 0; k < 3; k++)
+        chispas.push({ x: f.x, y: f.y, vx: (Math.random() - 0.5) * 14, vy: -18 - Math.random() * 30, t: T, vida: 2 + Math.random() * 2.5 });
+    }
+    // las chispas: suben, se curvan y se apagan
+    for (let i = chispas.length - 1; i >= 0; i--) {
+      const s = chispas[i], e = (T - s.t) / s.vida;
+      if (e >= 1) { chispas.splice(i, 1); continue; }
+      s.x += s.vx * dt + Math.sin(T * 3 + i) * 0.3; s.y += s.vy * dt; s.vy *= 0.995;
+      g.fillStyle = `rgba(255,${(210 - 120 * e) | 0},${(140 - 120 * e) | 0},${(0.9 * (1 - e)).toFixed(3)})`;
+      g.fillRect(s.x, s.y, 1.6, 1.6);
+    }
+
+    // la mirada misma: un punto de luz
+    const h = g.createRadialGradient(mirada.x, mirada.y, 0, mirada.x, mirada.y, 14);
+    h.addColorStop(0, 'rgba(255,248,236,0.9)'); h.addColorStop(1, 'rgba(255,160,120,0)');
+    g.fillStyle = h; g.beginPath(); g.arc(mirada.x, mirada.y, 14, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = 'source-over';
+
+    if (ctx) sonar(dt);
+    requestAnimationFrame(cuadro);
+  }
+
+  function escribir() {
+    escrito = true; document.body.classList.add('escrito');
+    try {
+      const m = JSON.parse(localStorage.getItem('trinity13') || '{}');
+      m.p87 = { cuando: Date.now(), rosetas: rosetas.slice(-6).map(r => [Math.round((r.x - CX) / R * 100), Math.round((r.y - CY) / R * 100)]) };
+      localStorage.setItem('trinity13', JSON.stringify(m));
+    } catch (e) {}
+  }
+
+  function quietoDibujo() {
+    g.clearRect(0, 0, W, H);
+    let x = CX, y = CY;
+    g.lineWidth = 0.9;
+    for (let i = 0; i < 220; i++) {
+      const [nx, ny] = interes();
+      const e = (220 - i) / 220 * 18, c = colorEdad(Math.min(16, e)) || [140, 110, 110, 0.2];
+      g.strokeStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0.15, c[3]).toFixed(3)})`;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke();
+      g.beginPath(); g.arc(nx, ny, 2 + Math.random() * 5, 0, Math.PI * 2); g.stroke();
+      x = nx; y = ny;
+    }
+  }
+
+  medir();
+  mirada.x = CX; mirada.y = CY; fijar(0.6);
+  addEventListener('resize', () => { medir(); if (reduce) quietoDibujo(); });
+  if (reduce) quietoDibujo();
+  else requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(cuadro); });
+
+  /* ---------------- Diseño sonoro --------------------------------------------------------------- */
+  const ESCALA = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+  function makeReverbIR(ac, seconds = 5, decay = 2.4) {
+    const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return buf;
+  }
+  function startAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 5);
+    const conv = ctx.createConvolver(); conv.buffer = makeReverbIR(ctx);
+    verb = ctx.createGain(); verb.gain.value = 0.6; verb.connect(conv); conv.connect(master);
+    // el OM grave, que respira
+    [65.41, 98.0].forEach((f, i) => {
+      const o = ctx.createOscillator(); o.frequency.value = f;
+      const ga = ctx.createGain(); ga.gain.value = 0;
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07 + i * 0.03;
+      const lg = ctx.createGain(); lg.gain.value = 0.006; lfo.connect(lg); lg.connect(ga.gain); lfo.start();
+      o.connect(ga); ga.connect(master); ga.connect(verb); o.start();
+      ga.gain.linearRampToValueAtTime(0.022 - i * 0.008, ctx.currentTime + 6);
+    });
+    // el fuego: un siseo con chasquidos al azar
+    ruidoBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = ruidoBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = ruidoBuf; src.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7;
+    fuegoG = ctx.createGain(); fuegoG.gain.value = 0;
+    src.connect(bp); bp.connect(fuegoG); fuegoG.connect(master); src.start();
+  }
+  function cuenco(x, y) {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const ang = Math.atan2(y - CY, x - CX), f0 = ESCALA[Math.floor(((ang + Math.PI) / (2 * Math.PI)) * ESCALA.length) % ESCALA.length];
+    const pan = ctx.createStereoPanner(); pan.pan.value = Math.max(-0.8, Math.min(0.8, (x - CX) / W * 1.6));
+    pan.connect(master); pan.connect(verb);
+    [1, 2.71, 5.12].forEach((p, i) => {
+      const o = ctx.createOscillator(); o.frequency.value = f0 * p;
+      const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t); ga.gain.linearRampToValueAtTime(0.03 / (1 + i * 1.6), t + 0.01);
+      ga.gain.exponentialRampToValueAtTime(0.0004, t + 3.2 / (1 + i * 0.7));
+      o.connect(ga); ga.connect(pan); o.start(t); o.stop(t + 3.4);
+    });
+  }
+  function sacada(d) {
+    if (!ctx || d < 20) return;
+    const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = ruidoBuf;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3500;
+    const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t); ga.gain.linearRampToValueAtTime(0.012, t + 0.015); ga.gain.exponentialRampToValueAtTime(0.0003, t + 0.09);
+    s.connect(hp); hp.connect(ga); ga.connect(master); s.start(t, Math.random()); s.stop(t + 0.12);
+  }
+  function acordeRoseta(x) {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const pan = ctx.createStereoPanner(); pan.pan.value = Math.max(-0.7, Math.min(0.7, (x - CX) / W * 1.4));
+    pan.connect(master); pan.connect(verb);
+    [196.0, 246.94, 293.66, 369.99].forEach((f, i) => {
+      [0, 1].forEach(k => {
+        const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = k ? 6 : -6;
+        const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t);
+        ga.gain.linearRampToValueAtTime(0.007, t + 2.4 + i * 0.3); ga.gain.linearRampToValueAtTime(0, t + 9);
+        o.connect(ga); ga.connect(pan); o.start(t); o.stop(t + 9.2);
+      });
+    });
+  }
+  let crepitar = 0;
+  function sonar(dt) {
+    const t = ctx.currentTime;
+    const vivos = trazos.filter(s => T - s.t < 3).length;
+    fuegoG.gain.setTargetAtTime(Math.min(0.02, vivos * 0.00008), t, 0.3);
+    crepitar -= dt;
+    if (crepitar <= 0 && vivos > 20) {
+      crepitar = 0.05 + Math.random() * 0.25;
+      const s = ctx.createBufferSource(); s.buffer = ruidoBuf;
+      const ga = ctx.createGain(); ga.gain.setValueAtTime(0.03 * Math.random(), t); ga.gain.exponentialRampToValueAtTime(0.0002, t + 0.02);
+      const pan = ctx.createStereoPanner(); pan.pan.value = Math.random() * 1.4 - 0.7;
+      s.connect(ga); ga.connect(pan); pan.connect(master); s.start(t, Math.random()); s.stop(t + 0.03);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => { if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); } });
+  const hint = document.getElementById('hint');
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('.infinito, .umbral-el')) return;
+    startAudio(); hint.classList.add('oculto');
+    toque = { id: e.pointerId };
+    if (reduce) { florecer(e.clientX, e.clientY); return; }
+    saltar(e.clientX, e.clientY, true);
+  });
+  addEventListener('pointermove', (e) => {
+    if (!toque || e.pointerId !== toque.id || reduce) return;
+    if (Math.hypot(e.clientX - mirada.x, e.clientY - mirada.y) > 26) saltar(e.clientX, e.clientY, true);
+  });
+  const soltar = (e) => { if (toque && e.pointerId === toque.id) { toque = null; mirada.finT = T + 0.3; } };
+  addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+</script>
+</body>
+</html>

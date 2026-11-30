@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<title>Portal 88 · La Tinta Que Es el Lector — Trinity Infinito</title>
+<link rel="icon" href="../../assets/icono/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icono/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icono/icono-180.png">
+<script src="../umbral.js"></script>
+<!-- Portal 88, centro del Libro 13 (noviembre de 2026). Convoca al Libro 7 (Omnisciencia Ignorante) y al 8 (El Punto Sin Dimensión).
+     Imagen: la gota de tinta que cae en agua (Thomson y Newall, 1885). La gota se vuelve un anillo de
+     remolino que baja, se abre, se vuelve inestable y se divide en varios anillos, que vuelven a dividirse:
+     una cascada que teje una red. En cada punto donde un anillo se dividió queda una joya, como en la red
+     de Indra del Libro 8, y en cada joya se refleja algo del paso de quien lee por este libro (los anillos
+     del 85, la luz abierta del 86, las rosetas del 87), si pasó por ellos en este aparato. Aquí el libro lee.
+     Al tocar, cae una gota desde donde tocas.
+     Sonido: la gota suena por la burbuja que atrapa al entrar (Minnaert, 1933): un tono breve que sube;
+     las gotas hijas, más chicas, suenan más agudo. Debajo, el agua y un grave que no se mueve. -->
+<style>html{background-color:#03051a}</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:radial-gradient(ellipse at 50% 40%, #0c1236 0%, #060a26 50%, #03051a 100%);
+    background-color:#03051a; color:#fff; font-family:Georgia, 'Times New Roman', serif;
+    overflow:hidden; height:100vh; height:100dvh;
+    cursor:none; -webkit-tap-highlight-color:transparent; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  canvas { position:fixed; inset:0; display:block; }
+  .cabecera {
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + 5.5vh); transform:translateX(-50%);
+    width:max-content; max-width:92vw; text-align:center; z-index:60; pointer-events:none;
+  }
+  .titulo {
+    font-size:clamp(16px, 4.8vw, 30px); font-weight:bold;
+    letter-spacing:clamp(0.14em, 1.1vw, 0.38em); padding-left:clamp(0.14em, 1.1vw, 0.38em);
+    line-height:1.45; text-wrap:balance; color:rgba(232,232,255,0.93); text-shadow:0 0 30px rgba(120,110,255,0.5);
+  }
+  .subtitulo {
+    margin-top:0.6em; font-size:clamp(11px, 2.9vw, 15px); line-height:1.45;
+    letter-spacing:0.3em; padding-left:0.3em; font-style:italic; color:rgba(196,190,245,0.55);
+  }
+  .subtitulo span { white-space:nowrap; }
+  .frases {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 17vh); transform:translateX(-50%);
+    width:88vw; max-width:600px; height:4.6em; text-align:center; pointer-events:none; z-index:5;
+  }
+  .frase {
+    position:absolute; left:0; right:0; top:0;
+    font-size:clamp(15px, 4.1vw, 20px); line-height:1.55; font-style:italic;
+    color:rgba(238,236,255,0.94); text-shadow:0 0 18px rgba(110,100,255,0.55);
+    opacity:0; animation:frase 40s ease-in-out infinite;
+  }
+  .frase.f2 { animation-delay:10s; } .frase.f3 { animation-delay:20s; } .frase.f4 { animation-delay:30s; }
+  @keyframes frase {
+    0% { opacity:0; transform:translateY(6px); } 3.5% { opacity:1; transform:translateY(0); }
+    22% { opacity:1; transform:translateY(0); } 25% { opacity:0; transform:translateY(-4px); } 100% { opacity:0; }
+  }
+  .hint {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 50px); transform:translateX(-50%);
+    width:max-content; max-width:88vw; text-align:center; font-size:clamp(12px, 3.2vw, 14px); letter-spacing:1px;
+    color:rgba(232,232,255,0.88); animation:invita 3.4s infinite ease-in-out; pointer-events:none; transition:opacity 1.4s ease; z-index:5;
+  }
+  .hint.oculto { animation:none; opacity:0; }
+  @keyframes invita { 0%,100% { opacity:0.45; } 50% { opacity:0.95; } }
+  .infinito {
+    position:fixed; bottom:calc(env(safe-area-inset-bottom, 0px) + 14px); right:22px;
+    font-size:30px; text-decoration:none; z-index:20; cursor:pointer;
+    color:rgba(196,190,245,0.45); transition:color 1s ease, text-shadow 1s ease;
+  }
+  .infinito:hover, .infinito:focus-visible, body.escrito .infinito { color:rgba(238,236,255,0.95); text-shadow:0 0 18px rgba(130,120,255,0.65); outline:none; }
+  @media (max-width: 600px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + max(5.5vh, 64px)); }
+    .titulo { letter-spacing:0.16em; padding-left:0.16em; }
+    .subtitulo { letter-spacing:0.12em; padding-left:0.12em; }
+    .subtitulo .sep { display:none; } .subtitulo .num { display:block; margin-top:0.25em; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 14vh); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + 10px); max-width:calc(100vw - 150px); }
+    .titulo { font-size:17px; letter-spacing:0.2em; padding-left:0.2em; }
+    .subtitulo { display:none; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 40px); height:3.4em; } .frase { font-size:14px; }
+    .hint { bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; }
+    .frases { height:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 11vh); }
+    .frase { position:static; opacity:0.92; margin-bottom:0.4em; font-size:clamp(13px, 3.6vw, 18px); }
+    .hint { opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="tinta" aria-hidden="true"></canvas>
+  <canvas id="red" aria-hidden="true"></canvas>
+  <div class="cabecera">
+    <div class="titulo">LA TINTA QUE ES EL LECTOR</div>
+    <div class="subtitulo"><span>Libro 13 · El Libro Que Se Escribe al Ser Observado</span><span class="sep"> · </span><span class="num">Portal 88</span></div>
+  </div>
+  <div class="frases" aria-live="off">
+    <p class="frase f1">Una gota cae y se vuelve red</p>
+    <p class="frase f2">En cada nudo brilla algo de tu paso por este libro</p>
+    <p class="frase f3">No lees el libro: el libro te lee</p>
+    <p class="frase f4">La tinta eras tú</p>
+  </div>
+  <div class="hint" id="hint">( toca: deja caer una gota )</div>
+  <a class="infinito" href="L_13-Nodo5.html" aria-label="Siguiente portal">∞</a>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cT = document.getElementById('tinta'), gT = cT.getContext('2d');
+  const cR = document.getElementById('red'), gR = cR.getContext('2d');
+  let W, H, dpr, CX, CAB, FRA, ESC;
+  let ctx = null, master, verb, aguaG;          // el sonido, arriba: las gotas suenan desde el principio
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    for (const c of [cT, cR]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.style.width = W + 'px'; c.style.height = H + 'px'; }
+    gT.setTransform(dpr, 0, 0, dpr, 0, 0); gR.setTransform(dpr, 0, 0, dpr, 0, 0);
+    CAB = document.querySelector('.cabecera').getBoundingClientRect().bottom;
+    FRA = document.querySelector('.frases').getBoundingClientRect().top;
+    CX = W / 2; ESC = Math.min(W, H) / 412;
+  }
+
+  /* ---------------- Lo que el libro sabe de quien lo lee ----------------------------------------
+     Si en este aparato se pasó por los portales anteriores del libro, sus huellas se reflejan en las joyas. */
+  let reflejos = [];
+  try {
+    const m = JSON.parse(localStorage.getItem('trinity13') || '{}');
+    if (m.p85) reflejos.push('anillos');
+    if (m.p86) reflejos.push('luz');
+    if (m.p87) reflejos.push('roseta');
+  } catch (e) {}
+  if (!reflejos.length) reflejos = ['punto'];
+
+  /* ---------------- Anillos de remolino --------------------------------------------------------- */
+  const TINTAS = [[150, 120, 255], [77, 208, 225], [200, 180, 240], [120, 160, 255]];
+  let anillos = [], estela = [], ramas = [], joyas = [];
+  let T = 0, ultimo = 0, proxima = 1.5, escrito = false, divisiones = 0;
+
+  function gota(x, y, fuerza = 1) {
+    const col = TINTAS[Math.floor(Math.random() * TINTAS.length)];
+    nacer({ x, y, vx: 0, vy: (70 + Math.random() * 30) * ESC * fuerza, a: 7 * ESC, nivel: 0, col });
+    plink(x, 0);
+  }
+  function nacer(o) {
+    const n = [150, 70, 34][o.nivel];
+    const parts = Array.from({ length: n }, () => ({ fi: Math.random() * Math.PI * 2, psi: Math.random() * Math.PI * 2, j: Math.random() }));
+    anillos.push({ ...o, t0: T, b: o.a * 0.42, parts, divide: 2.6 + Math.random() * 1.6 + o.nivel * 0.6, camino: [[o.x, o.y]] });
+  }
+  function dividir(a) {
+    const n = 4 + Math.floor(Math.random() * 3), giro = Math.random() * Math.PI * 2;
+    joyas.push({ x: a.x, y: a.y, t: T, r: (7 - a.nivel * 2) * ESC, reflejo: reflejos[joyas.length % reflejos.length], col: a.col });
+    if (joyas.length > 60) joyas.shift();
+    for (let k = 0; k < n; k++) {
+      const fi = giro + k * Math.PI * 2 / n + (Math.random() - 0.5) * 0.4;
+      const hija = { x: a.x + Math.cos(fi) * a.a, y: a.y + Math.sin(fi) * a.a * 0.32, vx: Math.cos(fi) * 16 * ESC,
+                     vy: (34 + Math.random() * 18) * ESC, a: a.a * 0.34, nivel: a.nivel + 1,
+                     col: a.col.map((c, i) => Math.min(255, c + (i === 1 ? 20 : 0))) };
+      nacer(hija);
+      ramas.push({ de: [a.x, a.y], hija: anillos[anillos.length - 1], t: T, puntos: [[a.x, a.y]] });
+    }
+    if (ramas.length > 160) ramas.splice(0, ramas.length - 160);
+    plink(a.x, a.nivel + 1, n);
+    divisiones++;
+    if (!escrito && divisiones >= 12) escribir();
+  }
+
+  function cuadro(ms) {
+    const dt = Math.min(0.05, (ms - ultimo) / 1000 || 0.016); ultimo = ms; T += dt;
+    proxima -= dt;
+    if (proxima <= 0) { gota(W * (0.25 + Math.random() * 0.5), CAB + 14 * ESC); proxima = 8 + Math.random() * 5; }
+
+    // la tinta: lo anterior se aclara despacio, como la tinta que se diluye
+    gT.globalCompositeOperation = 'source-over';
+    gT.fillStyle = 'rgba(3,5,24,0.075)'; gT.fillRect(0, 0, W, H);
+    gT.globalCompositeOperation = 'lighter';
+
+    for (let i = anillos.length - 1; i >= 0; i--) {
+      const a = anillos[i], e = T - a.t0;
+      // baja, se frena y se abre
+      a.vy *= Math.exp(-dt / (1.6 + a.nivel * 0.4)); a.vx *= Math.exp(-dt / 2);
+      a.x += a.vx * dt; a.y += a.vy * dt + 4 * ESC * dt;
+      a.a += (5 + 4 / (1 + a.nivel)) * ESC * dt * Math.exp(-e / 3);
+      a.b = a.a * 0.42;
+      if (Math.random() < 0.3) a.camino.push([a.x, a.y]);
+      const vida = a.nivel === 2 ? Math.max(0, 1 - Math.max(0, e - 3) / 4) : 1;
+      const [r, gg, b] = a.col;
+      gT.fillStyle = `rgba(${r},${gg},${b},${(0.55 * vida).toFixed(3)})`;
+      const w = 2.6 + a.nivel;           // la circulación del núcleo
+      for (const p of a.parts) {
+        p.psi += w * dt * (0.8 + p.j * 0.4);
+        const rr = a.a + a.b * Math.cos(p.psi) * (0.6 + 0.4 * p.j);
+        const x = a.x + rr * Math.cos(p.fi), y = a.y + rr * Math.sin(p.fi) * 0.32 + a.b * Math.sin(p.psi) * 0.9;
+        gT.fillRect(x, y, 1.1, 1.1);
+        // la estela: algunos granos se desprenden y quedan como filamentos
+        if (Math.random() < 0.006) estela.push({ x, y, vx: (Math.random() - 0.5) * 4, vy: -3 - Math.random() * 6, t: T, col: a.col, vida: 5 + Math.random() * 6 });
+      }
+      if (a.nivel < 2 && e > a.divide) { anillos.splice(i, 1); dividir(a); continue; }
+      if (vida <= 0 || a.y > H + 60) anillos.splice(i, 1);
+    }
+    for (let i = estela.length - 1; i >= 0; i--) {
+      const s = estela[i], u = (T - s.t) / s.vida;
+      if (u >= 1) { estela.splice(i, 1); continue; }
+      s.x += s.vx * dt; s.y += s.vy * dt; s.vy *= 0.99;
+      gT.fillStyle = `rgba(${s.col[0]},${s.col[1]},${s.col[2]},${(0.35 * (1 - u)).toFixed(3)})`;
+      gT.fillRect(s.x, s.y, 1, 1);
+    }
+    if (estela.length > 3000) estela.splice(0, estela.length - 3000);
+    gT.globalCompositeOperation = 'source-over';
+
+    // la red: las ramas que siguieron a cada anillo hijo y las joyas donde se dividieron
+    gR.clearRect(0, 0, W, H);
+    gR.globalCompositeOperation = 'lighter';
+    gR.lineCap = 'round';
+    for (const rm of ramas) {
+      if (anillos.includes(rm.hija)) { const c = rm.hija.camino; rm.puntos = [rm.de, ...c]; }
+      const e = T - rm.t, k = Math.min(1, e / 2) * Math.max(0, 1 - Math.max(0, e - 50) / 20);
+      if (k <= 0) continue;
+      gR.strokeStyle = `rgba(200,190,255,${(0.16 * k).toFixed(3)})`; gR.lineWidth = 0.8;
+      gR.beginPath(); rm.puntos.forEach((p, i) => i ? gR.lineTo(p[0], p[1]) : gR.moveTo(p[0], p[1])); gR.stroke();
+    }
+    ramas = ramas.filter(rm => T - rm.t < 70);
+    for (const j of joyas) {
+      const e = T - j.t, k = Math.min(1, e / 1.2) * Math.max(0, 1 - Math.max(0, e - 55) / 15);
+      if (k <= 0) continue;
+      const tit = 0.75 + 0.25 * Math.sin(T * 1.7 + j.x);
+      joya(j, k * tit);
+    }
+    joyas = joyas.filter(j => T - j.t < 70);
+    gR.globalCompositeOperation = 'source-over';
+
+    if (ctx) aguaG.gain.setTargetAtTime(0.01 + Math.min(0.02, anillos.length * 0.0015), ctx.currentTime, 0.5);
+    requestAnimationFrame(cuadro);
+  }
+
+  // Una joya, y lo que refleja
+  function joya(j, k) {
+    const { x, y, r } = j;
+    const h = gR.createRadialGradient(x, y, 0, x, y, r * 3);
+    h.addColorStop(0, `rgba(240,228,200,${(0.5 * k).toFixed(3)})`); h.addColorStop(1, 'rgba(160,140,255,0)');
+    gR.fillStyle = h; gR.beginPath(); gR.arc(x, y, r * 3, 0, Math.PI * 2); gR.fill();
+    gR.strokeStyle = `rgba(246,236,210,${(0.85 * k).toFixed(3)})`; gR.lineWidth = 0.9;
+    gR.beginPath(); gR.arc(x, y, r, 0, Math.PI * 2); gR.stroke();
+    const rr = r * 0.72;
+    if (j.reflejo === 'anillos') {
+      for (let i = 1; i <= 3; i++) { gR.strokeStyle = `rgba(206,212,255,${(0.7 * k).toFixed(3)})`; gR.beginPath(); gR.arc(x, y, rr * i / 3, 0, Math.PI * 2); gR.stroke(); }
+    } else if (j.reflejo === 'luz') {
+      const cols = ['226,52,60', '240,140,30', '232,204,30', '60,178,90', '36,170,214', '56,84,226', '140,60,210'];
+      cols.forEach((c, i) => { gR.fillStyle = `rgba(${c},${(0.75 * k).toFixed(3)})`; gR.beginPath(); gR.moveTo(x, y); gR.arc(x, y, rr, i * Math.PI * 2 / 7 + T * 0.3, (i + 1) * Math.PI * 2 / 7 + T * 0.3); gR.fill(); });
+    } else if (j.reflejo === 'roseta') {
+      for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + T * 0.2; gR.strokeStyle = `rgba(255,140,180,${(0.8 * k).toFixed(3)})`; gR.beginPath(); gR.arc(x + Math.cos(a) * rr * 0.45, y + Math.sin(a) * rr * 0.45, rr * 0.45, 0, Math.PI * 2); gR.stroke(); }
+    } else {
+      gR.fillStyle = `rgba(${j.col.join(',')},${(0.85 * k).toFixed(3)})`; gR.beginPath(); gR.arc(x, y, rr * 0.5, 0, Math.PI * 2); gR.fill();
+    }
+  }
+
+  function escribir() {
+    escrito = true; document.body.classList.add('escrito');
+    try { const m = JSON.parse(localStorage.getItem('trinity13') || '{}'); m.p88 = { cuando: Date.now() }; localStorage.setItem('trinity13', JSON.stringify(m)); } catch (e) {}
+  }
+
+  function quietoDibujo() {
+    gT.clearRect(0, 0, W, H); gR.clearRect(0, 0, W, H);
+    const rama = (x, y, a, nivel) => {
+      joya({ x, y, r: (7 - nivel * 2) * ESC, reflejo: reflejos[nivel % reflejos.length], col: TINTAS[nivel] }, 1);
+      if (nivel > 1) return;
+      for (let k = 0; k < 5; k++) {
+        const fi = k * Math.PI * 2 / 5 + nivel, nx = x + Math.cos(fi) * a * 1.6, ny = y + a * 1.4 + Math.sin(fi) * a * 0.4;
+        gR.strokeStyle = 'rgba(200,190,255,0.3)'; gR.beginPath(); gR.moveTo(x, y); gR.lineTo(nx, ny); gR.stroke();
+        rama(nx, ny, a * 0.5, nivel + 1);
+      }
+    };
+    rama(CX, CAB + (FRA - CAB) * 0.25, Math.min(W, H) * 0.14, 0);
+  }
+
+  medir();
+  addEventListener('resize', () => { medir(); if (reduce) quietoDibujo(); });
+  if (reduce) quietoDibujo();
+  else requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(cuadro); });
+
+  /* ---------------- Diseño sonoro --------------------------------------------------------------- */
+  function makeReverbIR(ac, seconds = 5.5, decay = 2.2) {
+    const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return buf;
+  }
+  function startAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 5);
+    const conv = ctx.createConvolver(); conv.buffer = makeReverbIR(ctx);
+    verb = ctx.createGain(); verb.gain.value = 0.6; verb.connect(conv); conv.connect(master);
+    // el agua: un rumor grave
+    const buf = ctx.createBuffer(2, ctx.sampleRate * 4, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); let y = 0; for (let i = 0; i < d.length; i++) { y = y * 0.985 + (Math.random() * 2 - 1) * 0.15; d[i] = y; } }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+    aguaG = ctx.createGain(); aguaG.gain.value = 0;
+    src.connect(lp); lp.connect(aguaG); aguaG.connect(master); src.start();
+    // el punto sin dimensión: un grave que no se mueve
+    const o = ctx.createOscillator(); o.frequency.value = 73.42;
+    const og = ctx.createGain(); og.gain.value = 0; o.connect(og); og.connect(master); og.connect(verb); o.start();
+    og.gain.linearRampToValueAtTime(0.018, ctx.currentTime + 7);
+  }
+  // La burbuja que la gota atrapa: un tono que sube, breve; más chica la burbuja, más agudo
+  function plink(x, nivel, n = 1) {
+    if (!ctx) return;
+    const t0 = ctx.currentTime;
+    for (let k = 0; k < n; k++) {
+      const t = t0 + (n > 1 ? 0.05 + k * (0.06 + Math.random() * 0.08) : 0);
+      const f = (nivel === 0 ? 700 + Math.random() * 300 : nivel === 1 ? 1300 + Math.random() * 500 : 2100 + Math.random() * 700);
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(f * 0.75, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+      const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t); ga.gain.linearRampToValueAtTime(nivel === 0 ? 0.05 : 0.022, t + 0.004);
+      ga.gain.exponentialRampToValueAtTime(0.0003, t + 0.16 + 0.1 / (1 + nivel));
+      const p = ctx.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, (x - CX) / W * 1.6 + (Math.random() - 0.5) * 0.3));
+      o.connect(ga); ga.connect(p); p.connect(master); p.connect(verb);
+      o.start(t); o.stop(t + 0.35);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => { if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); } });
+  const hint = document.getElementById('hint');
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('.infinito, .umbral-el')) return;
+    startAudio(); hint.classList.add('oculto');
+    if (reduce) return;
+    gota(e.clientX, Math.min(e.clientY, FRA - 60), 0.9);
+  });
+</script>
+</body>
+</html>

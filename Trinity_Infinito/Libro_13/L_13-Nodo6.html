@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<title>Portal 90 · El Texto Que Se Escribe al Ser Leído — Trinity Infinito</title>
+<link rel="icon" href="../../assets/icono/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icono/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icono/icono-180.png">
+<script src="../umbral.js"></script>
+<!-- Portal 90, Libro 13 (noviembre de 2026). Convoca al Libro 11 (Causalidad Circular) y al 12 (La Palabra Antes del Verbo).
+     Imagen: el moiré. Dos tramas de surcos circulares, una sobre la otra, como el surco cerrado del 77:
+     ninguna contiene nada. Si una se corre apenas, aparecen franjas anchas que nadie trazó. Aquí, afuera
+     de una palabra, la segunda trama calza sobre la primera y apenas respira (franjas lentas, en anillos,
+     hacia el borde); adentro, se corre medio surco: cada trama, por separado, es solo un disco de surcos;
+     la palabra existe en la relación entre las dos, y solo mientras se mueven. Se escribe al leerla.
+     Son doce palabras, una por libro, en orden: SER / NO SER (en dos renglones, para que el centro del
+     disco quede entre ellos), NADIE, JUEGO, TODO, VIDA, AMOR, NO SABER, CENTRO, AHORA, OBRA, CAUSA, PALABRA.
+     Sus bordes se ven donde las franjas se quiebran, como el cuadrado que nadie dibujó en el 78.
+     Al deslizar el dedo, corres una trama sobre la otra.
+     Sonido: dos notas de Fa, una por trama, que baten más rápido cuanto más se separan (el holograma del
+     catálogo); cuando la palabra aparece entera, un acorde de Fa. -->
+<style>html{background-color:#04040c}</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:radial-gradient(ellipse at 50% 46%, #10122a 0%, #08081a 55%, #04040c 100%);
+    background-color:#04040c; color:#fff; font-family:Georgia, 'Times New Roman', serif;
+    overflow:hidden; height:100vh; height:100dvh;
+    cursor:none; -webkit-tap-highlight-color:transparent; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  #lienzo { position:fixed; inset:0; display:block; }
+  .cabecera {
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + 5.5vh); transform:translateX(-50%);
+    width:max-content; max-width:92vw; text-align:center; z-index:60; pointer-events:none;
+  }
+  .titulo {
+    font-size:clamp(16px, 4.8vw, 30px); font-weight:bold;
+    letter-spacing:clamp(0.14em, 1.1vw, 0.38em); padding-left:clamp(0.14em, 1.1vw, 0.38em);
+    line-height:1.45; text-wrap:balance; color:rgba(236,238,255,0.93); text-shadow:0 0 30px rgba(140,150,255,0.45);
+  }
+  .subtitulo {
+    margin-top:0.6em; font-size:clamp(11px, 2.9vw, 15px); line-height:1.45;
+    letter-spacing:0.3em; padding-left:0.3em; font-style:italic; color:rgba(210,212,245,0.55);
+  }
+  .subtitulo span { white-space:nowrap; }
+  .frases {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 17vh); transform:translateX(-50%);
+    width:88vw; max-width:600px; height:4.6em; text-align:center; pointer-events:none;
+  }
+  .frase {
+    position:absolute; left:0; right:0; top:0;
+    font-size:clamp(15px, 4.1vw, 20px); line-height:1.55; font-style:italic;
+    color:rgba(240,242,255,0.94); text-shadow:0 0 18px rgba(120,130,240,0.5), 0 0 6px rgba(4,4,12,0.9);
+    opacity:0; animation:frase 40s ease-in-out infinite;
+  }
+  .frase.f2 { animation-delay:10s; } .frase.f3 { animation-delay:20s; } .frase.f4 { animation-delay:30s; }
+  @keyframes frase {
+    0% { opacity:0; transform:translateY(6px); } 3.5% { opacity:1; transform:translateY(0); }
+    22% { opacity:1; transform:translateY(0); } 25% { opacity:0; transform:translateY(-4px); } 100% { opacity:0; }
+  }
+  .hint {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 50px); transform:translateX(-50%);
+    width:max-content; max-width:88vw; text-align:center; font-size:clamp(12px, 3.2vw, 14px); letter-spacing:1px;
+    color:rgba(236,238,255,0.88); animation:invita 3.4s infinite ease-in-out; pointer-events:none; transition:opacity 1.4s ease;
+  }
+  .hint.oculto { animation:none; opacity:0; }
+  @keyframes invita { 0%,100% { opacity:0.45; } 50% { opacity:0.95; } }
+  .infinito {
+    position:fixed; bottom:calc(env(safe-area-inset-bottom, 0px) + 14px); right:22px;
+    font-size:30px; text-decoration:none; z-index:20; cursor:pointer;
+    color:rgba(210,212,245,0.45); transition:color 1s ease, text-shadow 1s ease;
+  }
+  .infinito:hover, .infinito:focus-visible, body.escrito .infinito { color:rgba(240,242,255,0.95); text-shadow:0 0 18px rgba(140,150,255,0.6); outline:none; }
+  @media (max-width: 600px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + max(5.5vh, 64px)); }
+    .titulo { letter-spacing:0.16em; padding-left:0.16em; }
+    .subtitulo { letter-spacing:0.12em; padding-left:0.12em; }
+    .subtitulo .sep { display:none; } .subtitulo .num { display:block; margin-top:0.25em; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 14vh); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + 10px); max-width:calc(100vw - 150px); }
+    .titulo { font-size:17px; letter-spacing:0.2em; padding-left:0.2em; }
+    .subtitulo { display:none; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 40px); height:3.4em; } .frase { font-size:14px; }
+    .hint { bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; }
+    .frases { height:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 11vh); }
+    .frase { position:static; opacity:0.92; margin-bottom:0.4em; font-size:clamp(13px, 3.6vw, 18px); }
+    .hint { opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="cabecera">
+    <div class="titulo">EL TEXTO QUE SE ESCRIBE AL SER LEÍDO</div>
+    <div class="subtitulo"><span>Libro 13 · El Libro Que Se Escribe al Ser Observado</span><span class="sep"> · </span><span class="num">Portal 90</span></div>
+  </div>
+  <div class="frases" aria-live="off">
+    <p class="frase f1">Ninguna de las dos tramas contiene la palabra</p>
+    <p class="frase f2">La palabra nace entre ellas, cuando se mueven</p>
+    <p class="frase f3">Leer es escribir lo que nadie escribió</p>
+    <p class="frase f4">Doce libros, doce palabras: todas esperaban tu lectura</p>
+  </div>
+  <div class="hint" id="hint">( desliza el dedo: lo que lees se escribe )</div>
+  <a class="infinito" href="L_13-Nodo7.html" aria-label="Siguiente portal">∞</a>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lienzo = document.getElementById('lienzo');
+  const g = lienzo.getContext('2d');
+  const PALABRAS = ['SER\nNO SER', 'NADIE', 'JUEGO', 'TODO', 'VIDA', 'AMOR', 'NO SABER', 'CENTRO', 'AHORA', 'OBRA', 'CAUSA', 'PALABRA'];
+  let W, H, dpr, CX, CY, Y0, Y1, RD;
+  let ctx = null, master, verb, notaA, notaB, acordeG;      // el sonido, arriba
+  let palabra = 0, surcos, mascara, corte, dentro;
+
+  function lienzoAparte(w, h) { const c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr); const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, x]; }
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+    lienzo.style.width = W + 'px'; lienzo.style.height = H + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cab = document.querySelector('.cabecera').getBoundingClientRect().bottom;
+    const fra = document.querySelector('.frases').getBoundingClientRect().top;
+    Y0 = cab + 6; Y1 = fra - 6; CX = W / 2; CY = (Y0 + Y1) / 2;
+    RD = Math.max(80, Math.min(W * 0.48, (Y1 - Y0) * 0.5));
+    // el disco de surcos, dibujado una sola vez (un poco más grande, para poder correrlo): el encendido
+    // y dos cortadores, uno sobre los mismos surcos y otro corrido medio surco, entre ellos
+    const paso = Math.max(4, Math.min(6, RD / 42)), L = RD + 30;
+    const disco = (corrido, color) => {
+      const [cs, gs] = lienzoAparte(2 * L, 2 * L);
+      for (let r = paso + corrido; r < RD + 24; r += paso) {
+        const k = r / RD, fin = Math.max(0, Math.min(1, (RD + 20 - r) / 20));
+        const col = color ? (k < 0.5 ? [214, 222, 255] : [214 + 60 * (k - 0.5), 222 + 4 * (k - 0.5), 255 - 160 * (k - 0.5)]) : [255, 255, 255];
+        gs.strokeStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${((color ? 0.9 : 1) * fin).toFixed(3)})`;
+        gs.lineWidth = paso * (color ? 0.5 : 0.56);
+        gs.beginPath(); gs.arc(L, L, r, 0, Math.PI * 2); gs.stroke();
+      }
+      return cs;
+    };
+    surcos = { c: disco(0, true), corta: disco(0, false), entre: disco(paso / 2, false), L, paso };
+    [corte] = lienzoAparte(W, H); [dentro] = lienzoAparte(W, H);
+    marcar();
+  }
+
+  // La palabra, como máscara
+  function marcar() {
+    const [m, gm] = lienzoAparte(W, H);
+    const renglones = PALABRAS[palabra].split('\n');      // en dos renglones, el centro del disco queda entre ellos
+    let fs = Math.min(RD * 0.62, 260);
+    gm.font = `bold ${fs}px Georgia, serif`;
+    const ancho = Math.max(...renglones.map(r => gm.measureText(r).width));
+    if (ancho > RD * 1.45) fs *= RD * 1.45 / ancho;
+    gm.font = `bold ${fs}px Georgia, serif`; gm.textAlign = 'center'; gm.textBaseline = 'middle';
+    gm.fillStyle = '#fff'; gm.strokeStyle = '#fff'; gm.lineWidth = fs * 0.07; gm.lineJoin = 'round';
+    renglones.forEach((r, i) => {
+      const y = CY + fs * 0.04 + (i - (renglones.length - 1) / 2) * fs * 1.12;
+      gm.fillText(r, CX, y); gm.strokeText(r, CX, y);
+    });
+    mascara = m;
+  }
+
+  /* ---------------- La lectura -------------------------------------------------------------------
+     a: cuánto se corre una trama sobre la otra. Sola, respira: la palabra aparece, se queda y se va,
+     y la siguiente espera su turno. Con el dedo, quien lee la corre. */
+  let T = 0, ultimo = 0, a = 0, s = 0, aObj = 0, signo = 1, toque = null, fase = 0, leidas = 0, escrito = false, apareciendo = false;
+  const AMAX = 1;
+  function cuadro(ms) {
+    const dt = Math.min(0.05, (ms - ultimo) / 1000 || 0.016); ultimo = ms; T += dt;
+    if (!toque) {
+      fase += dt / 16;                                      // unos 16 s por palabra
+      if (fase >= 1) { fase -= 1; siguiente(); }
+      aObj = AMAX * Math.pow(Math.sin(Math.PI * fase), 1.2) * signo;
+    }
+    a += (aObj - a) * Math.min(1, dt * 3);
+    const visible = Math.min(1, Math.abs(a));
+    if (visible > 0.9 && !apareciendo) { apareciendo = true; acorde(); }
+    if (visible < 0.2) apareciendo = false;
+    dibujar();
+    if (ctx) sonar();
+    if (!reduce) requestAnimationFrame(cuadro);
+  }
+
+  function dibujar() {
+    const { L, paso } = surcos;
+    const k = Math.min(1, Math.abs(a));                    // cuánto se escribió la palabra
+    // afuera, la segunda trama apenas respira (crece y se recoge una fracción de surco hacia el borde):
+    // franjas lentas que nadie trazó, en anillos; en el centro las dos tramas siguen calzadas
+    const e = 1 + paso * (0.05 + 0.3 * (0.5 + 0.5 * Math.sin(T * 0.37))) / RD, Le = L * e;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    g.clearRect(0, 0, W, H);
+    // la primera trama: el disco de surcos encendido
+    g.drawImage(surcos.c, CX - L, CY - L, 2 * L, 2 * L);
+    // la segunda corta la luz: afuera, sobre los mismos surcos (casi todo se apaga);
+    // adentro de la palabra, se corre medio surco a medida que se lee, y la luz vuelve
+    const gc = corte.getContext('2d'), gd = dentro.getContext('2d');
+    for (const x of [gc, gd]) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, corte.width, corte.height); x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    gc.drawImage(surcos.corta, CX - Le, CY - Le, 2 * Le, 2 * Le);
+    gc.setTransform(1, 0, 0, 1, 0, 0); gc.globalCompositeOperation = 'destination-out'; gc.drawImage(mascara, 0, 0);
+    gd.globalAlpha = 1 - k; gd.drawImage(surcos.corta, CX - Le, CY - Le, 2 * Le, 2 * Le);
+    gd.globalAlpha = k; gd.drawImage(surcos.entre, CX - Le, CY - Le, 2 * Le, 2 * Le);
+    gd.globalAlpha = 1; gd.setTransform(1, 0, 0, 1, 0, 0); gd.globalCompositeOperation = 'destination-in'; gd.drawImage(mascara, 0, 0);
+    gc.globalCompositeOperation = 'source-over'; gc.drawImage(dentro, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 0.9;
+    g.drawImage(corte, 0, 0);
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function siguiente() {
+    palabra = (palabra + 1) % PALABRAS.length; leidas++; signo = -signo;
+    marcar();
+    if (!escrito && leidas >= 4) escribir();
+  }
+  function escribir() {
+    escrito = true; document.body.classList.add('escrito');
+    try { const mm = JSON.parse(localStorage.getItem('trinity13') || '{}'); mm.p90 = { cuando: Date.now(), palabras: leidas }; localStorage.setItem('trinity13', JSON.stringify(mm)); } catch (e) {}
+  }
+
+  medir();
+  addEventListener('resize', () => { medir(); if (reduce) dibujar(); });
+  if (reduce) { palabra = 11; marcar(); a = aObj = 0.8; dibujar(); }
+  else requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(cuadro); });
+
+  /* ---------------- Diseño sonoro --------------------------------------------------------------- */
+  function makeReverbIR(ac, seconds = 5, decay = 2.4) {
+    const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return buf;
+  }
+  function startAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 5);
+    const conv = ctx.createConvolver(); conv.buffer = makeReverbIR(ctx);
+    verb = ctx.createGain(); verb.gain.value = 0.55; verb.connect(conv); conv.connect(master);
+    const voz = (f, pan) => {
+      const o = ctx.createOscillator(); o.frequency.value = f;
+      const ga = ctx.createGain(); ga.gain.value = 0;
+      const p = ctx.createStereoPanner(); p.pan.value = pan;
+      o.connect(ga); ga.connect(p); p.connect(master); p.connect(verb); o.start();
+      ga.gain.linearRampToValueAtTime(0.022, ctx.currentTime + 5);
+      return o;
+    };
+    // las dos tramas: las dos notas juntas en los dos oídos, para que el batido se oiga
+    notaA = voz(174.61, 0); notaB = voz(174.61, 0);
+    acordeG = ctx.createGain(); acordeG.gain.value = 1; acordeG.connect(master); acordeG.connect(verb);
+  }
+  function sonar() {
+    const t = ctx.currentTime;
+    notaB.frequency.setTargetAtTime(174.61 * (1 + Math.min(1, Math.abs(a)) * 0.035), t, 0.1);
+  }
+  function acorde() {
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    [174.61, 220.0, 261.63, 349.23].forEach((f, i) => {
+      const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
+      const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t); ga.gain.linearRampToValueAtTime(0.012, t + 1.6 + i * 0.25); ga.gain.linearRampToValueAtTime(0, t + 8);
+      o.connect(ga); ga.connect(acordeG); o.start(t); o.stop(t + 8.2);
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => { if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); } });
+  const hint = document.getElementById('hint');
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('.infinito, .umbral-el')) return;
+    startAudio(); hint.classList.add('oculto');
+    toque = { id: e.pointerId, x: e.clientX, y: e.clientY, a0: a, s0: s };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!toque || e.pointerId !== toque.id) return;
+    aObj = Math.max(-1.6, Math.min(1.6, toque.a0 + ((e.clientX - toque.x) + (e.clientY - toque.y) * 0.5) / W * 4));
+    if (reduce) { a = aObj; dibujar(); }
+  });
+  const soltar = (e) => {
+    if (!toque || e.pointerId !== toque.id) return;
+    toque = null;
+    // la respiración sigue desde donde quedó
+    fase = Math.min(0.5, Math.asin(Math.min(1, Math.abs(a) / AMAX)) / Math.PI);
+  };
+  addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+</script>
+</body>
+</html>

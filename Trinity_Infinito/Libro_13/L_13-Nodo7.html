@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Portal 91 · El Retorno al Misterio — Trinity Infinito</title>
+<link rel="icon" href="../../assets/icono/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icono/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icono/icono-180.png">
+<script src="../umbral.js"></script>
+<!-- Portal 91, último del Libro 13 y de Trinity Infinito (noviembre de 2026). Convoca a los doce libros.
+     Imagen: la constelación entera. Trece radios, uno por libro, y siete anillos, uno por nodo, como el
+     mapa de la Red: los 91 portales, cada uno en su cruce, con el centro vacío. Mientras quien mira se
+     queda quieto (el Motor de Observación), los libros se encienden uno a uno, cada uno en su color;
+     después el decimotercero, con el recorrido de quien lee por este libro; después todos a la vez.
+     Si la quietud sigue, todo se recoge hacia el centro y la pantalla se apaga.
+     Entonces la página se aclara unos segundos, como el blanco del 86, y en ella aparece la posimagen:
+     la constelación que quien mira se lleva en los propios ojos, en negativo (Purkinje, 1823; la
+     posimagen negativa). El final ocurre en quien mira. De la oscuridad nace el primer latido, y el ∞
+     lleva al portal 1: Infinito vuelve a empezar.
+     Sonido: cada libro, una campana en su lugar del estéreo, subiendo por la escala de Mi bemol; el
+     acorde entero, cada vez más pleno; al recogerse, todo desciende al Mi bemol grave y calla. Después,
+     el latido. -->
+<style>html{background-color:#020208}</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:radial-gradient(ellipse at 50% 48%, #0b0a22 0%, #05040f 60%, #020208 100%);
+    background-color:#020208; color:#fff; font-family:Georgia, 'Times New Roman', serif;
+    overflow:hidden; height:100vh; height:100dvh;
+    cursor:none; -webkit-tap-highlight-color:transparent; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  #lienzo { position:fixed; inset:0; display:block; }
+  #pagina {
+    position:fixed; inset:0; z-index:40; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 48%, #f8f5ec 0%, #efe9da 70%, #e2dac6 100%);
+    opacity:0; transition:opacity 0.35s ease;
+  }
+  #pagina.luz { opacity:1; }
+  #pagina.va { opacity:0; transition:opacity 1.8s ease; }
+  .cabecera {
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + 5.5vh); transform:translateX(-50%);
+    width:max-content; max-width:92vw; text-align:center; z-index:60; pointer-events:none;
+    transition:opacity 2s ease;
+  }
+  body.final .cabecera { opacity:0.25; }
+  .titulo {
+    font-size:clamp(16px, 4.8vw, 30px); font-weight:bold;
+    letter-spacing:clamp(0.14em, 1.1vw, 0.38em); padding-left:clamp(0.14em, 1.1vw, 0.38em);
+    line-height:1.45; text-wrap:balance; color:rgba(246,238,214,0.93); text-shadow:0 0 30px rgba(140,100,255,0.45);
+  }
+  .subtitulo {
+    margin-top:0.6em; font-size:clamp(11px, 2.9vw, 15px); line-height:1.45;
+    letter-spacing:0.3em; padding-left:0.3em; font-style:italic; color:rgba(232,217,176,0.55);
+  }
+  .subtitulo span { white-space:nowrap; }
+  .frases {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 17vh); transform:translateX(-50%);
+    width:88vw; max-width:600px; height:4.6em; text-align:center; pointer-events:none; z-index:50;
+  }
+  .frase {
+    position:absolute; left:0; right:0; top:0;
+    font-size:clamp(15px, 4.1vw, 20px); line-height:1.55; font-style:italic;
+    color:rgba(244,238,222,0.94); text-shadow:0 0 18px rgba(140,100,255,0.5);
+    opacity:0; transform:translateY(6px); transition:opacity 2.4s ease, transform 2.4s ease;
+  }
+  .frase.viva { opacity:1; transform:translateY(0); }
+  .frase.sobreLuz { color:rgba(40,32,70,0.85); text-shadow:none; }
+  .hint {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 50px); transform:translateX(-50%);
+    width:max-content; max-width:88vw; text-align:center; font-size:clamp(12px, 3.2vw, 14px); letter-spacing:1px;
+    color:rgba(240,236,226,0.88); animation:invita 3.4s infinite ease-in-out; pointer-events:none; transition:opacity 1.4s ease; z-index:50;
+  }
+  .hint.oculto { animation:none; opacity:0; }
+  @keyframes invita { 0%,100% { opacity:0.45; } 50% { opacity:0.95; } }
+  .infinito {
+    position:fixed; bottom:calc(env(safe-area-inset-bottom, 0px) + 14px); right:22px;
+    font-size:30px; text-decoration:none; z-index:20; cursor:pointer;
+    color:rgba(232,217,176,0.42); transition:color 1.2s ease, text-shadow 1.2s ease;
+  }
+  .infinito:hover, .infinito:focus-visible, body.escrito .infinito { color:rgba(246,238,214,0.95); text-shadow:0 0 18px rgba(232,200,140,0.6); outline:none; }
+  @media (max-width: 600px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + max(5.5vh, 64px)); }
+    .titulo { letter-spacing:0.16em; padding-left:0.16em; }
+    .subtitulo { letter-spacing:0.12em; padding-left:0.12em; }
+    .subtitulo .sep { display:none; } .subtitulo .num { display:block; margin-top:0.25em; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 14vh); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + 10px); max-width:calc(100vw - 150px); }
+    .titulo { font-size:17px; letter-spacing:0.2em; padding-left:0.2em; }
+    .subtitulo { display:none; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 40px); height:3.4em; } .frase { font-size:14px; }
+    .hint { bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; transition:none !important; }
+    .frases { height:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 11vh); }
+    .frase { position:static; opacity:0.92; transform:none; margin-bottom:0.4em; font-size:clamp(13px, 3.6vw, 18px); }
+    .hint { opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div id="pagina" aria-hidden="true"></div>
+  <div class="cabecera">
+    <div class="titulo">EL RETORNO AL MISTERIO</div>
+    <div class="subtitulo"><span>Libro 13 · El Libro Que Se Escribe al Ser Observado</span><span class="sep"> · </span><span class="num">Portal 91</span></div>
+  </div>
+  <div class="frases" aria-live="polite">
+    <p class="frase">Todo lo que viste vuelve a la vez</p>
+    <p class="frase">Y todo regresa al centro, que nunca estuvo lleno</p>
+    <p class="frase">Lo que el libro te dio ya vive en tus ojos</p>
+    <p class="frase">Del silencio, otra vez, el primer latido</p>
+  </div>
+  <div class="hint" id="hint">( toca una vez para oírlo; después, quédate quieto y mira el centro )</div>
+  <a class="infinito" href="../Libro1/L1-Nodo1.html" aria-label="Siguiente portal: el primero">∞</a>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lienzo = document.getElementById('lienzo');
+  const g = lienzo.getContext('2d');
+  const pagina = document.getElementById('pagina');
+  const hint = document.getElementById('hint');
+  const frases = [...document.querySelectorAll('.frase')];
+  let W, H, dpr, CX, CY, R;
+  let ctx = null, master, verb, acordeVoces = [], acordeG;     // el sonido, arriba
+
+  /* ---------------- La constelación -------------------------------------------------------------
+     Un color por libro, tomado de su propia paleta. */
+  const COLORES = [
+    [240, 240, 250], [200, 210, 255], [255, 235, 200], [208, 192, 160], [255, 140, 40], [255, 105, 180],
+    [77, 208, 225], [200, 180, 240], [190, 160, 245], [232, 200, 140], [255, 170, 110], [230, 234, 255], [246, 222, 160]
+  ];
+  const ANG = (b) => -Math.PI / 2 + b * 2 * Math.PI / 13;
+  const RAD = (n) => R * (0.28 + 0.72 * n / 6);
+  let recorrido = [];
+  try {
+    const m = JSON.parse(localStorage.getItem('trinity13') || '{}');
+    recorrido = ['p85', 'p86', 'p87', 'p88', 'p89', 'p90'].map((k, i) => m[k] ? i : -1).filter(i => i >= 0);
+  } catch (e) {}
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+    lienzo.style.width = W + 'px'; lienzo.style.height = H + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cab = document.querySelector('.cabecera').getBoundingClientRect().bottom;
+    const fra = document.querySelector('.frases').getBoundingClientRect().top;
+    CX = W / 2; CY = (cab + fra) / 2;
+    R = Math.max(80, Math.min(W * 0.45, (fra - cab) / 2 - 12));
+  }
+  const pos = (b, n) => [CX + Math.cos(ANG(b)) * RAD(n), CY + Math.sin(ANG(b)) * RAD(n)];
+
+  /* ---------------- El tiempo de la quietud -------------------------------------------------------
+     P avanza solo mientras nadie se mueve; si alguien se mueve antes del final, retrocede despacio.
+     0–4: la trama; 4–28: los doce libros, uno cada dos segundos; 28–32: el decimotercero y el recorrido;
+     32–48: todos a la vez (los últimos doce segundos, quietos: es lo que la posimagen necesita);
+     48–50: todo al centro; 50,5–54,5: la página clara; desde 57: el latido. */
+  const QUIETO = 1.0;
+  let P = 0, T = 0, ultimo = 0, ultimoMov = performance.now(), oido = false, ignorarHasta = 0, cerrado = false, sonados = new Set();
+  function mov() { if (performance.now() >= ignorarHasta) ultimoMov = performance.now(); }
+  ['pointermove', 'wheel', 'scroll', 'keydown', 'touchmove'].forEach(ev => addEventListener(ev, mov, { passive: true }));
+
+  function brillo(b) {                       // cuánto está encendido el libro b (0..12)
+    if (b === 12) return Math.max(0, Math.min(1, (P - 28) / 2));
+    return Math.max(0, Math.min(1, (P - 4 - b * 2) / 1.2));
+  }
+
+  function cuadro(ms) {
+    const dt = Math.min(0.05, (ms - ultimo) / 1000 || 0.016); ultimo = ms; T += dt;
+    const quieto = (performance.now() - ultimoMov) / 1000 > QUIETO;
+    if (P >= 48) P += dt;                                   // el cierre ya no se detiene
+    else if (quieto) P = Math.min(48, P + dt);
+    else P = Math.max(0, P - dt * 0.5);
+
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, W, H);
+
+    if (P < 50) dibujarConstelacion();
+    else if (P >= 56) latido();
+    escenas();
+    if (oido) sonar();
+    requestAnimationFrame(cuadro);
+  }
+
+  function dibujarConstelacion() {
+    const trama = Math.min(1, P / 4);
+    const tutti = Math.max(0, Math.min(1, (P - 32) / 3));
+    const quietud = P >= 36;                                  // los últimos doce segundos, sin movimiento
+    const recoge = P >= 48 ? Math.min(1, (P - 48) / 2) : 0;   // todo hacia el centro
+    const e = recoge * recoge * (3 - 2 * recoge);
+    const hacia = (x, y) => [x + (CX - x) * e, y + (CY - y) * e];
+    g.globalCompositeOperation = 'lighter';
+    g.lineCap = 'round';
+
+    // la trama: anillos y radios, apenas
+    if (recoge < 1) for (let n = 0; n < 7; n++) {
+      g.strokeStyle = `rgba(200,190,255,${(0.07 * trama * (1 - e)).toFixed(3)})`; g.lineWidth = 0.8;
+      g.beginPath(); g.arc(CX, CY, RAD(n) * (1 - e), 0, Math.PI * 2); g.stroke();
+    }
+    for (let b = 0; b < 13; b++) {
+      const k = brillo(b), c = COLORES[b];
+      const [x0, y0] = hacia(...pos(b, 0)), [x1, y1] = hacia(...pos(b, 6));
+      g.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(0.05 * trama + 0.32 * k * (0.7 + 0.3 * tutti)).toFixed(3)})`;
+      g.lineWidth = 0.6 + 0.9 * k;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    }
+    // en el tutti, la luz corre por los anillos y baja por los radios hacia el centro
+    const corre = Math.max(0, Math.min(1, (P - 29) / 2)) * Math.max(0, Math.min(1, (36.5 - P) / 1.5));
+    if (corre > 0) {
+      for (let n = 0; n < 7; n++) {
+        const a0 = T * (0.5 + n * 0.08) * (n % 2 ? 1 : -1);
+        for (let k = 0; k < 3; k++) {
+          const a1 = a0 + k * Math.PI * 2 / 3;
+          g.strokeStyle = `rgba(246,226,180,${(0.34 * corre).toFixed(3)})`; g.lineWidth = 1.4;
+          g.beginPath(); g.arc(CX, CY, RAD(n), a1, a1 + 0.5); g.stroke();
+        }
+      }
+      for (let b = 0; b < 13; b++) {
+        const c = COLORES[b], k = brillo(b);
+        if (k <= 0) continue;
+        for (let j = 0; j < 6; j++) {
+          const u = (T * 0.32 + b * 0.137 + j / 6) % 1;
+          const r = RAD(6) * (1 - u) + RAD(0) * 0.2 * u;
+          const x = CX + Math.cos(ANG(b)) * r, y = CY + Math.sin(ANG(b)) * r;
+          g.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(0.85 * corre * k * Math.sin(Math.PI * u)).toFixed(3)})`;
+          g.beginPath(); g.arc(x, y, 1.8, 0, Math.PI * 2); g.fill();
+        }
+      }
+    }
+    // al quedar todo quieto, un destello de toda la constelación a la vez
+    const destello = P > 36 && P < 38 ? Math.sin((P - 36) / 2 * Math.PI) : 0;
+    if (destello > 0) {
+      const h = g.createRadialGradient(CX, CY, 0, CX, CY, R * 1.25);
+      h.addColorStop(0, `rgba(255,240,210,${(0.16 * destello).toFixed(3)})`); h.addColorStop(1, 'rgba(140,100,255,0)');
+      g.fillStyle = h; g.beginPath(); g.arc(CX, CY, R * 1.25, 0, Math.PI * 2); g.fill();
+    }
+    // los 91 portales
+    for (let b = 0; b < 13; b++) {
+      const k = brillo(b), c = COLORES[b];
+      if (k <= 0) {
+        // apagados: un punto tenue en la trama
+        for (let n = 0; n < 7; n++) { const [x, y] = hacia(...pos(b, n)); g.fillStyle = `rgba(200,190,255,${(0.12 * trama).toFixed(3)})`; g.fillRect(x - 0.8, y - 0.8, 1.6, 1.6); }
+        continue;
+      }
+      for (let n = 0; n < 7; n++) {
+        // se encienden del centro hacia afuera, uno tras otro
+        const kn = Math.max(0, Math.min(1, (k * 1.2 - n * 0.03) ));
+        const [x, y] = hacia(...pos(b, n));
+        const pulso = quietud ? 1 : 0.85 + 0.15 * Math.sin(T * 2.4 + b + n * 0.6) * tutti;
+        const r = (2.2 + 1.6 * tutti) * kn * pulso * (1 - 0.5 * e);
+        const h = g.createRadialGradient(x, y, 0, x, y, r * 4.5);
+        h.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${(0.55 * kn).toFixed(3)})`); h.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+        g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 4.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = `rgba(${Math.min(255, c[0] + 30)},${Math.min(255, c[1] + 30)},${Math.min(255, c[2] + 30)},${(0.95 * kn).toFixed(3)})`;
+        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      }
+    }
+    // el recorrido de quien lee por este libro: en el radio decimotercero
+    const kr = brillo(12);
+    if (kr > 0 && recorrido.length) {
+      g.strokeStyle = `rgba(246,222,160,${(0.6 * kr * (1 - e)).toFixed(3)})`; g.lineWidth = 1.3;
+      g.beginPath();
+      recorrido.forEach((n, i) => { const [x, y] = hacia(...pos(12, n)); if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+      g.stroke();
+      for (const n of recorrido) { const [x, y] = hacia(...pos(12, n)); g.strokeStyle = `rgba(255,240,200,${(0.85 * kr * (1 - e)).toFixed(3)})`; g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.stroke(); }
+    }
+    // el centro: el punto donde mirar
+    const kc = Math.max(trama * 0.5, tutti);
+    g.fillStyle = `rgba(255,246,226,${(0.75 * kc).toFixed(3)})`; g.beginPath(); g.arc(CX, CY, 2.2 + 2 * e, 0, Math.PI * 2); g.fill();
+    if (e > 0) {
+      const h = g.createRadialGradient(CX, CY, 0, CX, CY, R * 0.35 * e);
+      h.addColorStop(0, `rgba(255,246,226,${(0.8 * e).toFixed(3)})`); h.addColorStop(1, 'rgba(160,120,255,0)');
+      g.fillStyle = h; g.beginPath(); g.arc(CX, CY, R * 0.35 * e, 0, Math.PI * 2); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  function latido() {
+    const k = Math.min(1, (P - 56) / 2), f = T % 1.0;
+    const pulso = Math.exp(-f * 9) + 0.6 * (f > 0.22 ? Math.exp(-(f - 0.22) * 11) : 0);
+    const rr = 8 + 6 * pulso;
+    g.globalCompositeOperation = 'lighter';
+    const h = g.createRadialGradient(CX, CY, 0, CX, CY, rr * 3);
+    h.addColorStop(0, `rgba(255,246,226,${(0.6 * k * (0.5 + 0.5 * pulso)).toFixed(3)})`); h.addColorStop(0.35, `rgba(232,200,140,${(0.22 * k).toFixed(3)})`); h.addColorStop(1, 'rgba(120,80,220,0)');
+    g.fillStyle = h; g.beginPath(); g.arc(CX, CY, rr * 3, 0, Math.PI * 2); g.fill();
+    g.fillStyle = `rgba(255,248,232,${(0.9 * k).toFixed(3)})`; g.beginPath(); g.arc(CX, CY, 1.8 + 1.4 * pulso, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  // Las escenas que no se dibujan en el lienzo: la página clara, las frases, el final
+  let frase = -1, estado = '';
+  function escenas() {
+    const e = P >= 57 ? 'latido' : P >= 50.5 ? (P < 54.5 ? 'luz' : 'va') : P >= 48 ? 'recoge' : '';
+    if (e !== estado) {
+      estado = e;
+      pagina.classList.toggle('luz', e === 'luz');
+      pagina.classList.toggle('va', e === 'va');
+      document.body.classList.toggle('final', e === 'luz' || e === 'va' || e === 'latido');
+      if (e === 'latido' && !cerrado) cerrar();
+    }
+    if (P >= 32) hint.classList.add('oculto');
+    const k = P >= 57 ? 3 : P >= 50.5 ? 2 : P >= 47 ? 1 : P >= 32 ? 0 : -1;
+    if (k !== frase) { frase = k; frases.forEach((f, i) => f.classList.toggle('viva', i === k)); }
+    frases[2].classList.toggle('sobreLuz', estado === 'luz');
+  }
+
+  function cerrar() {
+    cerrado = true; document.body.classList.add('escrito');
+    try { const m = JSON.parse(localStorage.getItem('trinity13') || '{}'); m.p91 = { cuando: Date.now() }; localStorage.setItem('trinity13', JSON.stringify(m)); } catch (e) {}
+    if (oido) golpes();
+  }
+
+  function quietoDibujo() {
+    P = 46; T = 0; dibujarConstelacion();
+    frases.forEach(f => f.classList.add('viva'));
+  }
+
+  medir();
+  addEventListener('resize', () => { medir(); if (reduce) quietoDibujo(); });
+  if (reduce) quietoDibujo();
+  else requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(cuadro); });
+
+  /* ---------------- Diseño sonoro --------------------------------------------------------------- */
+  const ESCALA = [155.56, 174.61, 196.0, 207.65, 233.08, 261.63, 293.66, 311.13, 349.23, 392.0, 415.3, 466.16, 622.25];
+  function makeReverbIR(ac, seconds = 6, decay = 2.2) {
+    const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return buf;
+  }
+  function startAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 4);
+    const conv = ctx.createConvolver(); conv.buffer = makeReverbIR(ctx);
+    verb = ctx.createGain(); verb.gain.value = 0.65; verb.connect(conv); conv.connect(master);
+    // el acorde de Mi bemol, que crece con el tutti
+    acordeG = ctx.createGain(); acordeG.gain.value = 0; acordeG.connect(master); acordeG.connect(verb);
+    [77.78, 116.54, 155.56, 196.0, 233.08, 293.66, 311.13].forEach((f, i) => {
+      [-5, 5].forEach(det => {
+        const o = ctx.createOscillator(); o.type = i < 2 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = det;
+        const ga = ctx.createGain(); ga.gain.value = 0.5 / (1 + i * 0.5);
+        const p = ctx.createStereoPanner(); p.pan.value = ((i % 3) - 1) * 0.45 * (det > 0 ? 1 : -1);
+        o.connect(ga); ga.connect(p); p.connect(acordeG); o.start();
+        acordeVoces.push({ o, f });
+      });
+    });
+  }
+  function campana(b) {
+    const t = ctx.currentTime, f = ESCALA[b];
+    const p = ctx.createStereoPanner(); p.pan.value = Math.cos(ANG(b)) * 0.75;
+    p.connect(master); p.connect(verb);
+    [[1, 0.05], [2.76, 0.02], [5.4, 0.008]].forEach(([m, v]) => {
+      const o = ctx.createOscillator(); o.frequency.value = f * m;
+      const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t); ga.gain.linearRampToValueAtTime(v, t + 0.006); ga.gain.exponentialRampToValueAtTime(0.0003, t + 4.5 / m * 1.6);
+      o.connect(ga); ga.connect(p); o.start(t); o.stop(t + 6);
+    });
+  }
+  let descendio = false;
+  function sonar() {
+    const t = ctx.currentTime;
+    for (let b = 0; b < 13; b++) if (brillo(b) > 0 && !sonados.has(b)) { sonados.add(b); campana(b); }
+    for (let b = 0; b < 13; b++) if (brillo(b) <= 0) sonados.delete(b);
+    // el acorde crece desde el decimotercero, y se apaga al recogerse
+    const tutti = Math.max(0, Math.min(1, (P - 28) / 8));
+    if (P < 48) acordeG.gain.setTargetAtTime(0.03 * tutti * Math.min(1, (P - 28) / 20 + 0.4), t, 0.8);
+    if (P >= 48 && !descendio) {
+      descendio = true;
+      // todo desciende al Mi bemol grave y calla
+      acordeVoces.forEach(v => v.o.frequency.exponentialRampToValueAtTime(77.78 / (v.f > 200 ? 1 : 2), t + 2));
+      acordeG.gain.setTargetAtTime(0.045, t, 0.3);
+      acordeG.gain.setTargetAtTime(0, t + 1.9, 0.08);
+    }
+    if (P < 48 && descendio) { descendio = false; acordeVoces.forEach(v => v.o.frequency.setTargetAtTime(v.f, t, 0.3)); }
+  }
+  // el latido, como en el 85
+  let latidos = null;
+  function golpes() {
+    if (latidos) return;
+    const golpe = (t, v) => {
+      const o = ctx.createOscillator(); o.frequency.setValueAtTime(64, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+      const ga = ctx.createGain(); ga.gain.setValueAtTime(0, t); ga.gain.linearRampToValueAtTime(v, t + 0.012); ga.gain.exponentialRampToValueAtTime(0.0005, t + 0.45);
+      const o2 = ctx.createOscillator(); o2.frequency.value = 170; const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(v * 0.18, t + 0.01); g2.gain.exponentialRampToValueAtTime(0.0005, t + 0.12);
+      o.connect(ga); o2.connect(g2); ga.connect(master); g2.connect(master);
+      o.start(t); o.stop(t + 0.5); o2.start(t); o2.stop(t + 0.15);
+    };
+    latidos = setInterval(() => { if (ctx.state === 'running') { const t = ctx.currentTime + 0.05; golpe(t, 0.2); golpe(t + 0.22, 0.12); } }, 1000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); }
+    if (!document.hidden) { ultimoMov = performance.now(); pedirPantalla(); }
+  });
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('.infinito, .umbral-el')) return;
+    if (!oido) {
+      oido = true; ignorarHasta = performance.now() + 700;
+      startAudio(); hint.classList.add('oculto');
+      if (cerrado) golpes();
+      return;
+    }
+    mov();
+  }, { capture: true });
+  let pantalla = null;
+  async function pedirPantalla() { try { if ('wakeLock' in navigator && !document.hidden) pantalla = await navigator.wakeLock.request('screen'); } catch (e) { pantalla = null; } }
+  pedirPantalla();
+</script>
+</body>
+</html>

@@ -78,10 +78,13 @@
   /* ── 2 · Rutas: el portal anterior se deduce del nombre del archivo ── */
   function anterior() {
     var archivo = location.pathname.split('/').pop();
+    // el primer portal del Libro 13 conserva su nombre de siempre: Libro_13.html
+    if (archivo === 'Libro_13.html') return '../Libro_12/L_12-Nodo7.html';
     var m = archivo.match(/^L_?(\d+)-Nodo(\d)\.html$/);
     if (!m) return null;
     var n = +m[1], k = +m[2];
     var ruta = function (n, k) {
+      if (n === 13 && k === 1) return '../Libro_13/Libro_13.html';
       return n < 10 ? '../Libro' + n + '/L' + n + '-Nodo' + k + '.html'
                     : '../Libro_' + n + '/L_' + n + '-Nodo' + k + '.html';
     };

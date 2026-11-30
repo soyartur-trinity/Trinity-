@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+<title>Portal 86 · La Página en Blanco Que Todo Lo Contiene — Trinity Infinito</title>
+<link rel="icon" href="../../assets/icono/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icono/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/icono/icono-180.png">
+<script src="../umbral.js"></script>
+<!-- Portal 86, Libro 13 (noviembre de 2026). Convoca al Libro 3 (El Juego Sin Jugador) y al 4 (Infinitos Anidados).
+     La única página clara de la serie. En el blanco hay una marca de agua casi invisible: el rectángulo
+     áureo que se divide en cuadrados, cada uno un tablero, y que se abre hacia adentro sin fin (la φ del 27,
+     los infinitos anidados del 4, el tablero del 3).
+     Imagen: el prisma de Newton (1672). La luz blanca contiene todos los colores; un prisma los separa.
+     Donde se apoya el dedo, cada línea se abre en el espectro; al soltar, los colores vuelven a juntarse
+     en blanco. Con el tiempo, la página entera queda abierta.
+     Sonido: el ruido blanco contiene todas las frecuencias; un banco de filtros cada vez más estrechos lo
+     separa en siete notas, como el prisma separa la luz. Debajo, una escala que sube sin fin (Shepard),
+     la del zoom del Libro 4. -->
+<style>html{background-color:#ece8de}</style>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    background:radial-gradient(ellipse at 50% 46%, #fbf9f3 0%, #f3f0e7 55%, #e4dfd2 100%);
+    background-color:#ece8de;
+    color:#1d1838;
+    font-family:Georgia, 'Times New Roman', serif;
+    overflow:hidden; height:100vh; height:100dvh;
+    cursor:none; -webkit-tap-highlight-color:transparent; touch-action:none;
+    -webkit-user-select:none; user-select:none;
+  }
+  #lienzo { position:fixed; inset:0; display:block; }
+
+  .cabecera {
+    position:fixed; left:50%; top:calc(env(safe-area-inset-top, 0px) + 5.5vh);
+    transform:translateX(-50%);
+    width:max-content; max-width:92vw; text-align:center; z-index:60; pointer-events:none;
+  }
+  .titulo {
+    font-size:clamp(16px, 4.8vw, 30px); font-weight:bold;
+    letter-spacing:clamp(0.14em, 1.1vw, 0.38em); padding-left:clamp(0.14em, 1.1vw, 0.38em);
+    line-height:1.45; text-wrap:balance;
+    color:rgba(30,24,64,0.88); text-shadow:0 0 24px rgba(255,255,255,0.9);
+  }
+  .subtitulo {
+    margin-top:0.6em; font-size:clamp(11px, 2.9vw, 15px); line-height:1.45;
+    letter-spacing:0.3em; padding-left:0.3em; font-style:italic; color:rgba(60,50,96,0.62);
+  }
+  .subtitulo span { white-space:nowrap; }
+
+  .frases {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 17vh);
+    transform:translateX(-50%);
+    width:88vw; max-width:600px; height:4.6em; text-align:center; pointer-events:none;
+  }
+  .frase {
+    position:absolute; left:0; right:0; top:0;
+    font-size:clamp(15px, 4.1vw, 20px); line-height:1.55; font-style:italic;
+    color:rgba(28,22,60,0.9); text-shadow:0 0 14px rgba(255,255,255,0.95);
+    opacity:0; animation:frase 40s ease-in-out infinite;
+  }
+  .frase.f2 { animation-delay:10s; } .frase.f3 { animation-delay:20s; } .frase.f4 { animation-delay:30s; }
+  @keyframes frase {
+    0% { opacity:0; transform:translateY(6px); } 3.5% { opacity:1; transform:translateY(0); }
+    22% { opacity:1; transform:translateY(0); } 25% { opacity:0; transform:translateY(-4px); } 100% { opacity:0; }
+  }
+
+  .hint {
+    position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 50px);
+    transform:translateX(-50%); width:max-content; max-width:88vw; text-align:center;
+    font-size:clamp(12px, 3.2vw, 14px); letter-spacing:1px; color:rgba(30,24,64,0.85);
+    animation:invita 3.4s infinite ease-in-out; pointer-events:none; transition:opacity 1.4s ease;
+  }
+  .hint.oculto { animation:none; opacity:0; }
+  @keyframes invita { 0%,100% { opacity:0.45; } 50% { opacity:0.95; } }
+
+  .infinito {
+    position:fixed; bottom:calc(env(safe-area-inset-bottom, 0px) + 14px); right:22px;
+    font-size:30px; text-decoration:none; z-index:20; cursor:pointer;
+    color:rgba(40,32,84,0.5); transition:color 1s ease, text-shadow 1s ease;
+  }
+  .infinito:hover, .infinito:focus-visible, body.escrito .infinito { color:rgba(40,32,84,0.92); text-shadow:0 0 16px rgba(150,110,255,0.45); outline:none; }
+
+  @media (max-width: 600px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + max(5.5vh, 64px)); }
+    .titulo { letter-spacing:0.16em; padding-left:0.16em; }
+    .subtitulo { letter-spacing:0.12em; padding-left:0.12em; }
+    .subtitulo .sep { display:none; } .subtitulo .num { display:block; margin-top:0.25em; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 14vh); }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .cabecera { top:calc(env(safe-area-inset-top, 0px) + 10px); max-width:calc(100vw - 150px); }
+    .titulo { font-size:17px; letter-spacing:0.2em; padding-left:0.2em; }
+    .subtitulo { display:none; }
+    .frases { bottom:calc(env(safe-area-inset-bottom, 0px) + 40px); height:3.4em; }
+    .frase { font-size:14px; }
+    .hint { bottom:calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation:none !important; }
+    .frases { height:auto; bottom:calc(env(safe-area-inset-bottom, 0px) + 11vh); }
+    .frase { position:static; opacity:0.9; margin-bottom:0.4em; font-size:clamp(13px, 3.6vw, 18px); }
+    .hint { opacity:0.8; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+
+  <div class="cabecera">
+    <div class="titulo">LA PÁGINA EN BLANCO QUE TODO LO CONTIENE</div>
+    <div class="subtitulo"><span>Libro 13 · El Libro Que Se Escribe al Ser Observado</span><span class="sep"> · </span><span class="num">Portal 86</span></div>
+  </div>
+
+  <div class="frases" aria-live="off">
+    <p class="frase f1">El blanco no es la ausencia del color: es todos a la vez</p>
+    <p class="frase f2">Cada juego y cada infinito ya estaban en la página</p>
+    <p class="frase f3">Nada se añade: algo se abre</p>
+    <p class="frase f4">La página vacía es la más llena</p>
+  </div>
+
+  <div class="hint" id="hint">( mantén el dedo sobre la página: el blanco se abre )</div>
+
+  <a class="infinito" href="L_13-Nodo3.html" aria-label="Siguiente portal">∞</a>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lienzo = document.getElementById('lienzo');
+  const g = lienzo.getContext('2d');
+  let W, H, dpr, CX, CY, ESC, CAB = 0, FRA = 0, FRH = 0;
+  let ctx = null, master, verb, ruido, bandas = [], shepard = [];      // el sonido, arriba
+  const PHI = (1 + Math.sqrt(5)) / 2;
+
+  /* ---------------- El rectángulo áureo, que se abre hacia adentro sin fin ----------------------
+     Se quita un cuadrado y queda otro rectángulo áureo, girado: así, una y otra vez. Cada cuadrado
+     es un tablero. Todos giran alrededor de un mismo polo, y de un nivel al siguiente la figura es la
+     misma, más chica y girada un cuarto de vuelta: por eso el acercamiento no termina nunca. */
+  const cuadrados = [];
+  let polo, giro, NIV = 22, PRIMERO = 6;
+  (function construir() {
+    let x = 0, y = 0, w = Math.pow(PHI, PRIMERO + 1), h = Math.pow(PHI, PRIMERO);
+    for (let i = 0; i < NIV; i++) {
+      const lado = Math.min(w, h), paso = i % 4;
+      let c;
+      if (paso === 0) { c = [x, y, lado]; x += lado; w -= lado; }
+      else if (paso === 1) { c = [x, y, lado]; y += lado; h -= lado; }
+      else if (paso === 2) { c = [x + w - lado, y, lado]; w -= lado; }
+      else { c = [x, y + h - lado, lado]; h -= lado; }
+      cuadrados.push({ x: c[0], y: c[1], l: c[2], paso });
+    }
+    polo = [x + w / 2, y + h / 2];   // el rectángulo que queda ya es un punto
+    // el giro de un nivel al siguiente: comparar dos cuadrados consecutivos vistos desde el polo
+    const a0 = Math.atan2(cuadrados[PRIMERO].y + cuadrados[PRIMERO].l / 2 - polo[1], cuadrados[PRIMERO].x + cuadrados[PRIMERO].l / 2 - polo[0]);
+    const a1 = Math.atan2(cuadrados[PRIMERO + 1].y + cuadrados[PRIMERO + 1].l / 2 - polo[1], cuadrados[PRIMERO + 1].x + cuadrados[PRIMERO + 1].l / 2 - polo[0]);
+    giro = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0));
+  })();
+
+  // Los segmentos de la figura, ya partidos en tramos cortos: el prisma desvía cada punto distinto
+  let tramos = [];
+  function lineas() {
+    tramos = [];
+    let lado = 0;
+    const seg = (x1, y1, x2, y2, peso, n) => {
+      const pts = [];
+      for (let k = 0; k <= n; k++) pts.push([x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n]);
+      tramos.push({ pts, peso, lado });
+    };
+    cuadrados.forEach((c, i) => {
+      lado = c.l;
+      const { x, y, l } = c;
+      // el borde del cuadrado
+      seg(x, y, x + l, y, 1, 10); seg(x + l, y, x + l, y + l, 1, 10); seg(x + l, y + l, x, y + l, 1, 10); seg(x, y + l, x, y, 1, 10);
+      // el tablero: ocho por ocho, más tenue
+      for (let k = 1; k < 8; k++) {
+        seg(x + l * k / 8, y, x + l * k / 8, y + l, 0.42, 8);
+        seg(x, y + l * k / 8, x + l, y + l * k / 8, 0.42, 8);
+      }
+      // el cuarto de espiral áurea que lo cruza
+      const centros = [[x + l, y + l], [x, y + l], [x, y], [x + l, y]];
+      const [ox, oy] = centros[c.paso], a0 = [Math.PI, 1.5 * Math.PI, 0, 0.5 * Math.PI][c.paso];
+      const pts = [];
+      for (let k = 0; k <= 24; k++) { const a = a0 + (Math.PI / 2) * k / 24; pts.push([ox + Math.cos(a) * l, oy + Math.sin(a) * l]); }
+      tramos.push({ pts, peso: 1.5, espiral: true, lado: l });
+    });
+  }
+  lineas();
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+    lienzo.style.width = W + 'px'; lienzo.style.height = H + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cab = document.querySelector('.cabecera').getBoundingClientRect().bottom;
+    const fr = document.querySelector('.frases').getBoundingClientRect(), fra = fr.top;
+    CAB = cab; FRA = fra; FRH = fr.height;
+    CX = W / 2; CY = (cab + fra) / 2;
+    ESC = Math.min(W, H) * 0.42 / Math.pow(PHI, PRIMERO - 1);
+    hacerGrano();
+  }
+
+  // El grano del papel, una sola vez
+  let grano = null;
+  function hacerGrano() {
+    grano = document.createElement('canvas');
+    grano.width = 256; grano.height = 256;
+    const gg = grano.getContext('2d'), im = gg.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) {
+      const v = 200 + Math.random() * 55;
+      im.data[i] = v; im.data[i + 1] = v - 4; im.data[i + 2] = v - 12; im.data[i + 3] = 14;
+    }
+    gg.putImageData(im, 0, 0);
+  }
+
+  /* ---------------- El prisma ------------------------------------------------------------------
+     Siete pasadas, una por color. Lejos del dedo, las siete coinciden y la línea es apenas una
+     sombra gris en el papel; cerca, cada color se corre hacia afuera según su longitud de onda. */
+  const ESPECTRO = [[226, 52, 60], [240, 140, 30], [232, 204, 30], [60, 178, 90], [36, 170, 214], [56, 84, 226], [140, 60, 210]];
+  let toque = null, luz = 0, apertura = 0, T = 0, ultimo = 0, escrito = false;
+  let huellas = [];     // los lugares donde se abrió la luz, que tardan en cerrarse
+
+  function desvio(x, y) {
+    // cuánto se abre la luz en este punto, y hacia dónde
+    let dx = 0, dy = 0, k = 0.22 * apertura;     // con el tiempo, toda la página queda algo abierta
+    const add = (hx, hy, f, s) => {
+      const ex = x - hx, ey = y - hy, d = Math.hypot(ex, ey) || 1;
+      const e = f * Math.exp(-(d * d) / (2 * s * s));
+      dx += ex / d * e; dy += ey / d * e; k += e;
+    };
+    if (toque) add(toque.x, toque.y, luz, Math.min(W, H) * 0.24);
+    for (const h of huellas) add(h.x, h.y, h.f, h.s);
+    return [dx, dy, Math.min(1.4, k)];
+  }
+
+  function cuadro(ms) {
+    const dt = Math.min(0.05, (ms - ultimo) / 1000 || 0.016); ultimo = ms; T += dt;
+    // la luz que entra mientras el dedo se apoya, y lo que queda abierto
+    luz += ((toque ? 1 : 0) - luz) * Math.min(1, dt * (toque ? 1.2 : 0.5));
+    if (toque) apertura = Math.min(1, apertura + dt / 24);
+    for (const h of huellas) h.f *= Math.exp(-dt / 9);
+    huellas = huellas.filter(h => h.f > 0.02);
+    if (!escrito && apertura >= 1) escribir();
+
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = g.createPattern(grano, 'repeat'); g.fillRect(0, 0, W, H);
+
+    // el acercamiento: un nivel cada 28 s, sin fin
+    const u = (T / 28) % 1;
+    const z = ESC * Math.pow(PHI, u), th = -giro * u;
+    const cs = Math.cos(th) * z, sn = Math.sin(th) * z;
+    const px = (x, y) => [CX + (x - polo[0]) * cs - (y - polo[1]) * sn, CY + (x - polo[0]) * sn + (y - polo[1]) * cs];
+
+    // la figura en la pantalla; lo demasiado chico no se dibuja. El desvío de cada punto se calcula
+    // una sola vez y lo usan los siete colores
+    const fig = [];
+    for (const t of tramos) {
+      const lz = t.lado * z;
+      if (lz < 4 || (t.peso < 0.5 && lz < 40)) continue;     // el centro no se vuelve un nudo
+      let km = 0;
+      const pts = t.pts.map(p => {
+        const q = px(p[0], p[1]);
+        const d = desvio(q[0], q[1]);
+        km += d[2];
+        return [q[0], q[1], d[0], d[1], d[2]];
+      });
+      km /= pts.length;
+      // cuánto color lleva el tramo: lejos de la luz, casi nada
+      const nivel = km < 0.05 ? -1 : km < 0.25 ? 0 : km < 0.6 ? 1 : 2;
+      fig.push({ pts, peso: t.peso, nivel });
+    }
+    // primero, la marca de agua: un relieve muy tenue (luz arriba a la izquierda, sombra abajo)
+    g.lineCap = 'round';
+    for (const [ox, oy, col] of [[-0.6, -0.6, 'rgba(255,255,255,0.9)'], [0.6, 0.6, 'rgba(120,110,90,0.16)']]) {
+      g.strokeStyle = col; g.beginPath();
+      for (const t of fig) {
+        if (t.peso < 0.5) continue;
+        t.pts.forEach((p, i) => i ? g.lineTo(p[0] + ox, p[1] + oy) : g.moveTo(p[0] + ox, p[1] + oy));
+      }
+      g.lineWidth = 1; g.stroke();
+    }
+
+    // después, el espectro: cada color, corrido según cuánto se abrió la luz allí
+    g.globalCompositeOperation = 'multiply';
+    const ALFA = [0.13, 0.3, 0.56];
+    for (let c = 0; c < 7; c++) {
+      const off = (c - 3) * 5.2;
+      const [r, gg, b] = ESPECTRO[c];
+      for (let nivel = 0; nivel < 3; nivel++) for (const fino of [false, true]) {
+        g.beginPath();
+        let hay = false;
+        for (const t of fig) {
+          if (t.nivel !== nivel || (t.peso < 0.5) !== fino) continue;
+          hay = true;
+          t.pts.forEach((p, i) => {
+            const qx = p[0] + p[2] * off * 1.3, qy = p[1] + p[3] * off * 1.3;
+            if (i) g.lineTo(qx, qy); else g.moveTo(qx, qy);
+          });
+        }
+        if (!hay) continue;
+        g.strokeStyle = `rgba(${r},${gg},${b},${(ALFA[nivel] * (fino ? 0.55 : 1)).toFixed(3)})`;
+        g.lineWidth = fino ? 0.8 : 1.5;
+        g.stroke();
+      }
+    }
+    // el papel mismo se tiñe, muy suave, alrededor de la luz
+    if (toque && luz > 0.05 && g.createConicGradient) {
+      const cg = g.createConicGradient(T * 0.2, toque.x, toque.y);
+      ESPECTRO.concat([ESPECTRO[0]]).forEach((col, i) => cg.addColorStop(i / 7, `rgba(${col[0]},${col[1]},${col[2]},1)`));
+      const rr = Math.min(W, H) * 0.32;
+      g.globalAlpha = 0.07 * luz;
+      g.fillStyle = cg; g.beginPath(); g.arc(toque.x, toque.y, rr, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 1;
+    }
+    g.globalCompositeOperation = 'source-over';
+    // un velo de papel detrás de la cabecera y de las frases, para que el texto respire
+    const vTop = g.createLinearGradient(0, 0, 0, CAB + 24);
+    vTop.addColorStop(0, 'rgba(247,244,236,0.9)'); vTop.addColorStop(0.75, 'rgba(247,244,236,0.72)'); vTop.addColorStop(1, 'rgba(247,244,236,0)');
+    g.fillStyle = vTop; g.fillRect(0, 0, W, CAB + 24);
+    const vF = g.createLinearGradient(0, FRA - 30, 0, FRA + FRH + 30);
+    vF.addColorStop(0, 'rgba(245,242,234,0)'); vF.addColorStop(0.3, 'rgba(245,242,234,0.78)');
+    vF.addColorStop(0.7, 'rgba(245,242,234,0.78)'); vF.addColorStop(1, 'rgba(245,242,234,0)');
+    g.fillStyle = vF; g.fillRect(0, FRA - 30, W, FRH + 60);
+
+    if (ctx) sonar(dt);
+    if (!reduce) requestAnimationFrame(cuadro);
+  }
+
+  function escribir() {
+    escrito = true;
+    document.body.classList.add('escrito');
+    try {
+      const m = JSON.parse(localStorage.getItem('trinity13') || '{}');
+      m.p86 = { cuando: Date.now(), luz: huellas.slice(0, 6).map(h => [Math.round(h.x / W * 100), Math.round(h.y / H * 100)]) };
+      localStorage.setItem('trinity13', JSON.stringify(m));
+    } catch (e) {}
+  }
+
+  medir();
+  addEventListener('resize', () => { medir(); if (reduce) { apertura = 1; cuadro(0); } });
+  if (reduce) { apertura = 1; T = 9; cuadro(0); }
+  else requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(cuadro); });
+
+  /* ---------------- Diseño sonoro: el prisma del oído -------------------------------------------
+     Un ruido blanco, suave como el papel. Mientras el dedo se apoya, siete filtros cada vez más
+     estrechos lo separan en siete notas (una escala de Mi bemol, el acorde del 85): el blanco del oído
+     se abre como el de la vista. Al soltar, vuelven a ser ruido. Debajo, una escala que sube sin fin,
+     la del acercamiento. */
+  const NOTAS = [311.13, 349.23, 392.0, 415.3, 466.16, 523.25, 587.33];
+  function makeReverbIR(ac, seconds = 4.5, decay = 2.4) {
+    const len = Math.floor(ac.sampleRate * seconds), buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+    return buf;
+  }
+  function startAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 5);
+    const conv = ctx.createConvolver(); conv.buffer = makeReverbIR(ctx);
+    verb = ctx.createGain(); verb.gain.value = 0.5; verb.connect(conv); conv.connect(master);
+    const buf = ctx.createBuffer(2, ctx.sampleRate * 4, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    // el papel: el ruido entero, muy bajo
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+    ruido = ctx.createGain(); ruido.gain.value = 0;
+    src.connect(hp); hp.connect(ruido); ruido.connect(master);
+    ruido.gain.linearRampToValueAtTime(0.012, ctx.currentTime + 4);
+    // el prisma: siete bandas
+    NOTAS.forEach((f, i) => {
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 3;
+      const bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = f; bp2.Q.value = 3;
+      const ga = ctx.createGain(); ga.gain.value = 0;
+      const pan = ctx.createStereoPanner(); pan.pan.value = (i - 3) / 4;
+      src.connect(bp); bp.connect(bp2); bp2.connect(ga); ga.connect(pan); pan.connect(master); pan.connect(verb);
+      bandas.push({ bp, bp2, ga });
+    });
+    // la escala sin fin: seis voces separadas por octavas bajo una campana
+    for (let i = 0; i < 6; i++) {
+      const o = ctx.createOscillator(); o.type = 'sine';
+      const ga = ctx.createGain(); ga.gain.value = 0;
+      o.connect(ga); ga.connect(master); ga.connect(verb); o.start();
+      shepard.push({ o, ga, k: i });
+    }
+    src.start();
+  }
+  function sonar() {
+    const t = ctx.currentTime, abierto = Math.min(1, luz + 0.35 * apertura);
+    bandas.forEach((b, i) => {
+      const q = 3 + 90 * abierto;
+      b.bp.Q.setTargetAtTime(q, t, 0.3); b.bp2.Q.setTargetAtTime(q, t, 0.3);
+      // con un filtro más estrecho pasa menos ruido: la ganancia lo compensa
+      b.ga.gain.setTargetAtTime(0.03 * abierto * Math.sqrt(q / 3) * (1 - 0.06 * i), t, 0.4);
+    });
+    ruido.gain.setTargetAtTime(0.012 * (1 - 0.6 * abierto), t, 0.5);
+    const u = (T / 28) % 1;
+    shepard.forEach(s => {
+      const pos = (s.k + u) / 6;                       // de 0 a 1 en seis octavas
+      const f = 55 * Math.pow(2, pos * 6);
+      const camp = Math.exp(-Math.pow((pos - 0.5) / 0.2, 2) / 2);
+      s.o.frequency.setTargetAtTime(f, t, 0.05);
+      s.ga.gain.setTargetAtTime(0.012 * camp, t, 0.2);
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => { if (ctx) { if (document.hidden) ctx.suspend(); else ctx.resume(); } });
+
+  const hint = document.getElementById('hint');
+  function apoyar(e) {
+    if (e.target.closest && e.target.closest('.infinito, .umbral-el')) return;
+    startAudio(); hint.classList.add('oculto');
+    toque = { x: e.clientX, y: e.clientY, id: e.pointerId, t: T };
+    if (reduce) { huellas.push({ x: e.clientX, y: e.clientY, f: 1, s: Math.min(W, H) * 0.24 }); cuadro(0); }
+  }
+  function mover(e) { if (toque && e.pointerId === toque.id) { toque.x = e.clientX; toque.y = e.clientY; } }
+  function soltar(e) {
+    if (!toque || e.pointerId !== toque.id) return;
+    // lo abierto no se cierra de golpe: queda una huella que vuelve despacio al blanco
+    huellas.push({ x: toque.x, y: toque.y, f: luz, s: Math.min(W, H) * 0.24 });
+    if (huellas.length > 8) huellas.shift();
+    toque = null;
+  }
+  addEventListener('pointerdown', apoyar);
+  addEventListener('pointermove', mover);
+  addEventListener('pointerup', soltar);
+  addEventListener('pointercancel', soltar);
+</script>
+</body>
+</html>
