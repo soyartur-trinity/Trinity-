@@ -350,7 +350,7 @@ for f in sys.argv[1:]:
 - En la computadora baja (1280 × 680), en el 54 la ecuación toca el cubo cuando gira.
 
 **Detalles anotados:**
-- Los portales 14 (`L2-Nodo7`) y 43 (`L7-Nodo1`) comparten el título *El Ojo Que No Puede Verse*, a propósito: es un eco (sección 8).
+- Desde el 6 de diciembre de 2026, a pedido de Arturo, el portal 43 (`L7-Nodo1`) se llama *El Ciego Que Todo Lo Ve*, a partir de su propia frase («Ciego omnividente») y con la forma de los títulos del Libro 7. Antes compartía con el 14 (`L2-Nodo7`) el título *El Ojo Que No Puede Verse*, que queda para el 14 porque su texto lo dice. El eco entre los dos sigue en la invitación del 43: «despierta lo que ve sin verse».
 - Las ecuaciones del Libro 6 (E = mc² = Amor) son ropaje decorativo y se quedan (sección 8).
 - El **Motor de Observación** está reservado para el Libro 13; desde el 30 de noviembre de 2026, para sus extremos, el 85 y el 91.
 
