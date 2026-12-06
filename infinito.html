@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!-- Mapa de Trinity Infinito, rehecho el 6 de diciembre de 2026 a pedido de Arturo, para que esté a la altura
+     del resto de la constelación. Conserva los trece libros y los noventa y un portales con sus mismos enlaces;
+     los doce primeros libros recorren los dos lazos del ∞ y el decimotercero ocupa el cruce, porque el Portal 91
+     devuelve al Portal 1. Paleta de Infinito: aguamarina y oro, como su tarjeta para compartir. -->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +13,7 @@
     <link rel="icon" href="assets/icono/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/icono/icono-180.png">
     <meta name="description" content="Trinity Infinito, el mapa completo: la tercera y última espiral, el retorno al misterio.">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#02070a">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Trinity">
     <meta property="og:title" content="Trinity · Infinito — El mapa completo">
@@ -20,242 +24,431 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="El signo del infinito en aguamarina, con un punto dorado en el cruce.">
     <meta name="twitter:card" content="summary_large_image">
+    <script>document.documentElement.classList.add('js');</script>
     <style>
+        :root {
+            color-scheme: dark;
+            --noche: #02070a;
+            --noche-alta: #0a1b22;
+            --agua: #93d6dd;
+            --agua-viva: #c4f0f3;
+            --agua-tenue: rgba(147, 214, 221, 0.32);
+            --agua-velo: rgba(147, 214, 221, 0.13);
+            --oro: #ecc96e;
+            --oro-tenue: rgba(236, 201, 110, 0.5);
+            --texto: #eef8f9;
+            --texto-suave: rgba(238, 248, 249, 0.86);
+            --texto-leve: rgba(238, 248, 249, 0.66);
+        }
+        * { box-sizing: border-box; }
+        html { font-size: 17px; scroll-behavior: smooth; background-color: var(--noche); }
         body {
-            background-color: #000000;
-            color: #e0e0e0;
-            font-family: 'Georgia', serif;
-            text-align: center;
-            padding: 40px 20px;
+            margin: 0;
+            min-height: 100vh;
+            color: var(--texto);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.62;
+            overflow-x: hidden;
             overflow-wrap: break-word;
+            background: var(--noche);
         }
-        h1 {
-            font-size: 2.8em;
-            letter-spacing: 0.2em;
-            font-weight: normal;
-            margin-bottom: 20px;
-            color: #ffffff;
+        a { color: inherit; }
+        a:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 4px; }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* Cielo: dos capas de estrellas quietas que respiran */
+        .cielo {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background:
+                radial-gradient(ellipse 130% 75% at 50% -5%, #0d2c35 0%, rgba(13, 44, 53, 0.55) 35%, rgba(13, 44, 53, 0) 72%),
+                radial-gradient(ellipse 55% 32% at 50% 34%, rgba(236, 201, 110, 0.045), rgba(236, 201, 110, 0) 70%);
         }
-        h2 {
-            font-size: 1.2em;
-            letter-spacing: 0.15em;
-            font-weight: normal;
-            margin-bottom: 60px;
-            color: #a0a0a0;
-            font-style: italic;
+        .cielo::after {
+            content: ""; position: absolute; inset: 0; opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        h3 {
-            font-size: 1.6em;
-            letter-spacing: 0.1em;
-            font-weight: normal;
-            margin-top: 80px;
-            margin-bottom: 20px;
-            color: #d0c0a0; /* Un tono dorado para los títulos de los libros */
+        .cielo span { position: absolute; top: 0; left: 0; width: 1px; height: 1px; border-radius: 50%; }
+        .cielo .c1 { box-shadow: 9.2vw 17.9vh 0 0px rgba(255,255,255,0.39),77.7vw 44.1vh 0 0px rgba(200,240,244,0.34),37.3vw 49.1vh 0 0px rgba(147,214,221,0.33),76.1vw 9.6vh 0 0px rgba(147,214,221,0.41),30.6vw 55.6vh 0 0px rgba(147,214,221,0.37),77.9vw 86.1vh 0 0px rgba(200,240,244,0.31),66.7vw 73.4vh 0 0px rgba(255,255,255,0.57),52.2vw 88.3vh 0 0px rgba(147,214,221,0.40),7.9vw 54.0vh 0 0px rgba(236,201,110,0.54),81.3vw 76.5vh 0 0px rgba(236,201,110,0.55),95.6vw 45.1vh 0 0px rgba(255,255,255,0.48),35.6vw 62.1vh 0 0px rgba(236,201,110,0.50),31.0vw 52.1vh 0 0px rgba(147,214,221,0.30),5.6vw 81.9vh 0 1px rgba(236,201,110,0.31),59.4vw 1.8vh 0 0px rgba(200,240,244,0.32),40.8vw 65.2vh 0 0px rgba(255,255,255,0.45),97.4vw 21.5vh 0 0px rgba(236,201,110,0.56),85.9vw 18.5vh 0 0px rgba(236,201,110,0.46),81.6vw 80.4vh 0 0px rgba(200,240,244,0.55),48.4vw 52.5vh 0 0px rgba(255,255,255,0.47),19.0vw 69.7vh 0 0px rgba(236,201,110,0.59),16.7vw 95.9vh 0 0px rgba(200,240,244,0.54),98.1vw 26.6vh 0 0px rgba(255,255,255,0.56),55.9vw 22.4vh 0 0px rgba(200,240,244,0.26),50.5vw 90.3vh 0 0px rgba(147,214,221,0.59),50.7vw 12.4vh 0 0px rgba(200,240,244,0.46),96.2vw 26.4vh 0 0px rgba(255,255,255,0.49),85.2vw 82.4vh 0 0px rgba(236,201,110,0.28),42.4vw 12.2vh 0 0px rgba(236,201,110,0.32),53.6vw 33.0vh 0 0px rgba(236,201,110,0.43),10.8vw 61.0vh 0 0px rgba(236,201,110,0.56),93.9vw 27.0vh 0 0px rgba(236,201,110,0.59),52.8vw 17.4vh 0 0px rgba(255,255,255,0.50),45.5vw 89.3vh 0 0px rgba(200,240,244,0.47),86.9vw 91.2vh 0 0px rgba(255,255,255,0.36),59.6vw 82.2vh 0 1px rgba(255,255,255,0.30),11.0vw 14.3vh 0 0px rgba(200,240,244,0.27),25.2vw 39.0vh 0 0px rgba(200,240,244,0.26),13.2vw 71.1vh 0 1px rgba(200,240,244,0.28),7.8vw 60.7vh 0 0px rgba(236,201,110,0.46),42.8vw 31.8vh 0 1px rgba(255,255,255,0.52),9.2vw 95.5vh 0 1px rgba(236,201,110,0.43),57.3vw 29.2vh 0 0px rgba(147,214,221,0.28),46.3vw 26.0vh 0 0px rgba(147,214,221,0.31),85.3vw 72.1vh 0 1px rgba(147,214,221,0.41),46.3vw 51.6vh 0 0px rgba(236,201,110,0.26),26.4vw 60.1vh 0 0px rgba(236,201,110,0.50),5.4vw 40.7vh 0 1px rgba(200,240,244,0.33),56.4vw 54.6vh 0 0px rgba(147,214,221,0.47),33.7vw 51.2vh 0 0px rgba(200,240,244,0.40),25.7vw 11.6vh 0 0px rgba(200,240,244,0.43),69.5vw 84.2vh 0 0px rgba(236,201,110,0.28),88.7vw 43.5vh 0 0px rgba(255,255,255,0.58),39.2vw 45.1vh 0 0px rgba(255,255,255,0.43),24.6vw 39.9vh 0 0px rgba(236,201,110,0.54),92.6vw 45.5vh 0 0px rgba(236,201,110,0.47),66.2vw 7.8vh 0 0px rgba(200,240,244,0.53),53.8vw 80.9vh 0 0px rgba(236,201,110,0.48),24.7vw 21.6vh 0 0px rgba(236,201,110,0.58),89.4vw 68.6vh 0 0px rgba(236,201,110,0.52),42.2vw 7.2vh 0 0px rgba(147,214,221,0.58),47.1vw 54.0vh 0 0px rgba(255,255,255,0.41),5.1vw 7.6vh 0 1px rgba(200,240,244,0.58),12.5vw 60.4vh 0 0px rgba(236,201,110,0.35),63.6vw 3.4vh 0 0px rgba(255,255,255,0.45),38.8vw 38.8vh 0 0px rgba(236,201,110,0.29),43.1vw 16.5vh 0 0px rgba(255,255,255,0.26),4.6vw 38.8vh 0 0px rgba(236,201,110,0.36),39.1vw 97.0vh 0 1px rgba(255,255,255,0.50),29.2vw 27.2vh 0 0px rgba(255,255,255,0.50); }
+        .cielo .c2 { box-shadow: 78.1vw 59.0vh 0 0px rgba(255,255,255,0.73),89.1vw 38.1vh 0 0px rgba(200,240,244,0.57),31.9vw 98.3vh 0 0px rgba(147,214,221,0.74),43.9vw 9.4vh 0 0px rgba(236,201,110,0.65),12.9vw 38.4vh 0 0px rgba(255,255,255,0.55),77.1vw 92.2vh 0 0px rgba(147,214,221,0.50),61.6vw 26.8vh 0 0px rgba(147,214,221,0.48),23.6vw 91.3vh 0 0px rgba(255,255,255,0.63),89.5vw 50.4vh 0 0px rgba(236,201,110,0.63),63.0vw 38.6vh 0 0px rgba(147,214,221,0.67),43.5vw 56.9vh 0 0px rgba(200,240,244,0.57),47.3vw 32.1vh 0 0px rgba(255,255,255,0.46),16.7vw 62.2vh 0 0px rgba(147,214,221,0.40),79.9vw 20.6vh 0 0px rgba(200,240,244,0.54),3.6vw 84.1vh 0 0px rgba(147,214,221,0.52),59.3vw 54.3vh 0 0px rgba(236,201,110,0.42),36.1vw 9.2vh 0 0px rgba(255,255,255,0.38),44.2vw 72.6vh 0 0px rgba(255,255,255,0.63),4.5vw 63.3vh 0 0px rgba(236,201,110,0.57),44.4vw 37.8vh 0 0px rgba(236,201,110,0.65),96.6vw 4.2vh 0 0px rgba(200,240,244,0.55),57.6vw 67.9vh 0 0px rgba(147,214,221,0.48),67.6vw 8.8vh 0 0px rgba(255,255,255,0.61),61.3vw 5.9vh 0 0px rgba(236,201,110,0.40),83.1vw 14.9vh 0 0px rgba(236,201,110,0.59),10.4vw 26.7vh 0 0px rgba(255,255,255,0.68),74.9vw 31.1vh 0 0px rgba(200,240,244,0.71),35.0vw 75.2vh 0 0px rgba(200,240,244,0.42),23.9vw 50.9vh 0 0px rgba(255,255,255,0.39),41.3vw 15.8vh 0 0px rgba(200,240,244,0.42),72.5vw 15.9vh 0 1px rgba(255,255,255,0.40),51.8vw 10.0vh 0 0px rgba(236,201,110,0.50),82.5vw 79.4vh 0 1px rgba(200,240,244,0.48),97.4vw 74.6vh 0 1px rgba(200,240,244,0.38),62.7vw 74.6vh 0 0px rgba(255,255,255,0.71),54.2vw 62.6vh 0 0px rgba(147,214,221,0.49),2.1vw 89.2vh 0 0px rgba(236,201,110,0.62),65.4vw 52.1vh 0 0px rgba(236,201,110,0.68),95.1vw 8.2vh 0 0px rgba(236,201,110,0.52),85.5vw 67.4vh 0 0px rgba(236,201,110,0.73); opacity: 0.6; }
+
+        .marco { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; padding: 22px 22px 56px; }
+
+        .volver {
+            display: inline-block; font-size: 0.86rem; color: var(--oro); text-decoration: none;
+            border: 1px solid rgba(236, 201, 110, 0.28); border-radius: 999px; padding: 7px 15px;
         }
-        a {
-            color: #b0b0b0;
-            text-decoration: none;
-            font-size: 1.1em;
-            line-height: 2.2;
-            transition: color 0.3s ease;
+        .volver:hover { border-color: var(--oro-tenue); }
+
+        /* Portada */
+        .portada { text-align: center; padding: 30px 0 10px; }
+        .portada h1 { margin: 0 0 0.4em; font-weight: normal; text-transform: uppercase; line-height: 1.1; }
+        .portada h1 .pre {
+            display: block; font-size: 0.86rem; letter-spacing: 0.55em; padding-left: 0.55em;
+            color: var(--texto-leve); margin-bottom: 0.9em;
         }
-        a:hover {
-            color: #ffffff;
+        .portada h1 .nombre {
+            display: block; font-size: clamp(2.5rem, 11vw, 4.1rem); letter-spacing: 0.24em; padding-left: 0.24em;
+            color: #ffffff; text-shadow: 0 0 34px rgba(147, 214, 221, 0.28);
         }
-        .portal-link {
-            display: block;
+        .lema { text-wrap: balance; margin: 0 auto; max-width: 24em; font-size: 1.18rem; font-style: italic; color: var(--oro); }
+
+        .mapa { margin: 34px auto 6px; scroll-margin-top: 20px; }
+        .mapa svg { display: block; width: min(100%, 640px); margin: 0 auto; overflow: visible; }
+        .lazo-halo { fill: none; stroke: var(--agua); stroke-width: 7; opacity: 0.1; stroke-linejoin: round; }
+        .lazo { fill: none; stroke: var(--agua); stroke-width: 1.6; opacity: 0.85; stroke-linejoin: round; }
+        .nodo circle { fill: var(--noche-alta); stroke: var(--agua); stroke-width: 1.3; transition: fill 0.25s, stroke 0.25s; }
+        .nodo text { fill: var(--texto); font-family: Georgia, serif; font-size: 16px; text-anchor: middle; pointer-events: none; }
+        .nodo.centro circle { fill: #14150f; stroke: var(--oro); stroke-width: 1.9; }
+        .nodo.centro text { fill: var(--oro); font-size: 17px; }
+        .nodo:hover circle, .nodo:focus-visible circle { fill: #123540; stroke: var(--oro); }
+        .nodo.centro:hover circle, .nodo.centro:focus-visible circle { fill: #2a2614; }
+        .nodo:focus { outline: none; }
+        .nodo:focus-visible circle { stroke-width: 3; }
+        .latido { transform-box: fill-box; transform-origin: center; opacity: 0.55; }
+        .leyenda { text-wrap: balance; margin: 6px auto 28px; max-width: 30em; font-size: 0.95rem; font-style: italic; color: var(--texto-leve); }
+
+        .empezar {
+            display: inline-block; text-decoration: none; color: var(--noche); background: var(--oro);
+            border-radius: 999px; padding: 12px 26px; font-size: 1rem;
+            box-shadow: 0 0 30px rgba(236, 201, 110, 0.18);
         }
-        .final-portal { /* Estilo especial para el último portal */
-            margin-top: 20px;
-            font-size: 1.3em;
-            color: #ffffff;
-            font-style: italic;
+        .empezar:hover { background: #f5dc98; }
+        .o-bien { margin: 12px 0 0; font-size: 0.95rem; color: var(--texto-leve); }
+
+        /* El mapa completo: un camino de trece estaciones */
+        .libros-titulo { margin: 64px 0 10px; font-weight: normal; font-size: 1.5rem; color: var(--oro); letter-spacing: 0.04em; }
+        .libros { list-style: none; margin: 0; padding: 0; }
+        .libro { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 22px 0 18px; scroll-margin-top: 14px; }
+        .libro:not(:last-child)::before {
+            content: ""; position: absolute; left: 31px; top: 87px; bottom: -22px; width: 1px;
+            background: linear-gradient(var(--agua-tenue), rgba(147, 214, 221, 0.12));
         }
-        hr {
-            border: 0;
-            height: 1px;
-            background-image: linear-gradient(to right, rgba(208, 192, 160, 0), rgba(208, 192, 160, 0.5), rgba(208, 192, 160, 0));
-            margin-top: 80px;
+        .libro:nth-child(12)::before { background: linear-gradient(var(--agua-tenue), var(--oro-tenue)); }
+        .estacion {
+            position: relative; width: 63px; height: 63px; border-radius: 50%;
+            display: grid; place-items: center; background: var(--noche);
+            border: 1px solid var(--agua-tenue); transition: box-shadow 0.4s;
+            box-shadow: 0 0 22px rgba(147, 214, 221, 0.08);
         }
-        .portales-13 {
-            margin: 6px 0 4px;
-            color: #8a8478;
-            font-size: 0.95em;
-            font-style: italic;
-            letter-spacing: 0.04em;
+        .glifo { width: 42px; height: 42px; fill: none; stroke: var(--agua); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .glifo .lleno { fill: var(--agua); stroke: none; }
+        .libro.centro .estacion { border-color: var(--oro-tenue); box-shadow: 0 0 26px rgba(236, 201, 110, 0.16); }
+        .libro.centro .glifo { stroke: var(--oro); }
+        .libro.centro .glifo .lleno { fill: var(--oro); }
+        .libro:target .estacion { box-shadow: 0 0 0 7px rgba(236, 201, 110, 0.14); }
+        .num { margin: 0; font-size: 0.86rem; color: var(--agua); letter-spacing: 0.04em; }
+        .num .sep { opacity: 0.6; padding: 0 0.15em; }
+        .libro.centro .num { color: var(--oro); }
+        .libro h3 { margin: 0.05em 0 0.45em; font-weight: normal; font-size: 1.42rem; line-height: 1.28; color: #ffffff; }
+        .libro.centro h3 { color: var(--oro); }
+
+        .portales { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--agua-velo); }
+        .portales a {
+            display: grid; grid-template-columns: 2.1em 1fr; gap: 12px; align-items: baseline;
+            padding: 9px 6px 9px 0; text-decoration: none; color: var(--texto-suave);
+            border-bottom: 1px solid var(--agua-velo); transition: color 0.25s, background-color 0.25s;
         }
-        .nodo-13 {
-            display: block;
-            color: #8c8476;
-            font-size: 1.02em;
-            line-height: 2.1;
-        }
-        .constelacion { margin: 48px 0 24px; }
-        .constelacion-t {
-            margin: 0 0 14px;
-            color: #8a8478;
-            font-size: 0.95em;
-            letter-spacing: 0.08em;
-        }
-        .constelacion ul {
-            list-style: none; margin: 0; padding: 0;
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-        }
+        .pn { color: var(--agua); font-size: 0.84rem; text-align: right; font-variant-numeric: tabular-nums; }
+        .portales a:hover, .portales a:focus-visible { color: var(--oro); background-color: rgba(147, 214, 221, 0.05); }
+        .portales a:hover .pn, .portales a:focus-visible .pn { color: var(--oro); }
+        .libro.centro .pn { color: rgba(236, 201, 110, 0.85); }
+        .portales .final-portal { color: var(--oro); font-style: italic; font-size: 1.08em; }
+        .portales .final-portal .pn { color: var(--oro); font-style: normal; }
+
+        /* Constelación y pie */
+        .constelacion { margin: 60px 0 0; text-align: center; }
+        .constelacion h2 { margin: 0 0 14px; font-weight: normal; font-size: 1rem; color: var(--texto-leve); letter-spacing: 0.08em; }
+        .constelacion ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
         .constelacion a {
-            display: inline-block;
-            font-size: 1em; line-height: 1.6;
-            color: #b0b0b0;
-            border: 1px solid rgba(208, 192, 160, 0.28);
-            border-radius: 999px;
-            padding: 6px 16px;
+            display: inline-block; text-decoration: none; color: var(--texto-suave);
+            border: 1px solid var(--agua-tenue); border-radius: 999px; padding: 6px 16px;
         }
-        .constelacion a:hover { color: #ffffff; }
-        .constelacion a[aria-current] { color: #d0c0a0; border-color: rgba(208, 192, 160, 0.55); }
-        @media (max-width: 600px) {
-            body { padding: 32px 16px; }
-            h1 { font-size: 2em; letter-spacing: 0.12em; }
-            h2 { margin-bottom: 40px; }
-            h3 { font-size: 1.3em; margin-top: 56px; }
-            a, .nodo-13 { font-size: 1.02em; line-height: 1.9; }
-            .constelacion a { font-size: 0.98em; padding: 6px 14px; }
-            .portal-link { padding: 4px 0; }
+        .constelacion a:hover { color: var(--oro); border-color: var(--oro-tenue); }
+        .constelacion a[aria-current] { color: var(--oro); border-color: var(--oro-tenue); }
+        .pie { margin: 30px 0 0; text-align: center; font-size: 0.86rem; color: var(--texto-leve); }
+        .pie a { white-space: nowrap; }
+
+        /* Vuelta al mapa, para el recorrido largo en el teléfono */
+        .al-mapa {
+            position: fixed; right: 16px; bottom: 18px; z-index: 5;
+            width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center;
+            background: rgba(2, 7, 10, 0.86); border: 1px solid var(--agua-tenue);
+            box-shadow: 0 0 22px rgba(147, 214, 221, 0.14);
+            opacity: 0; transform: translateY(10px); pointer-events: none;
+            transition: opacity 0.4s, transform 0.4s;
+        }
+        .al-mapa.visible { opacity: 1; transform: none; pointer-events: auto; }
+        .al-mapa svg { width: 32px; height: 32px; fill: none; stroke: var(--agua); stroke-width: 1.8; }
+        .al-mapa svg circle { fill: var(--oro); stroke: none; }
+        .al-mapa:hover { border-color: var(--oro-tenue); }
+
+        @media (max-width: 640px) {
+            html { font-size: 18px; }
+            .marco { padding: 16px 16px 72px; }
+            .portada { padding-top: 26px; }
+            .mapa { margin: 26px -12px 6px; }
+            .mapa svg { width: 100%; }
+            .libro { grid-template-columns: 50px 1fr; gap: 14px; }
+            .libro:not(:last-child)::before { left: 24px; top: 75px; }
+            .estacion { width: 49px; height: 49px; }
+            .glifo { width: 34px; height: 34px; }
+            .libro h3 { font-size: 1.28rem; }
+            .portales a { padding: 10px 4px 10px 0; gap: 10px; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .cielo .c1 { animation: respira 9s ease-in-out infinite alternate; }
+            .cielo .c2 { animation: respira 13s ease-in-out -6s infinite alternate; }
+            @keyframes respira { from { opacity: 0.35; } to { opacity: 1; } }
+
+            .portada h1, .lema { opacity: 0; animation: aparece 1.6s ease-out forwards; }
+            .lema { animation-delay: 0.5s; }
+            .lazo { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: trazo 3.6s linear 0.5s forwards; }
+            .lazo-halo { opacity: 0; animation: halo 2.4s ease-out 3.4s forwards; }
+            .nodo { opacity: 0; animation: aparece 0.9s ease-out forwards; animation-delay: var(--t); }
+            .latido { opacity: 0; animation: latido 10s ease-in-out 4.3s infinite; }
+            .leyenda, .empezar, .o-bien { opacity: 0; animation: aparece 1.4s ease-out 2.6s forwards; }
+            @keyframes trazo { to { stroke-dashoffset: 0; } }
+            @keyframes halo { to { opacity: 0.1; } }
+            @keyframes aparece { to { opacity: 1; } }
+            @keyframes latido {
+                0%, 100% { opacity: 0.95; transform: scale(1.12); }
+                28% { opacity: 0.22; transform: scale(0.82); }
+                72% { opacity: 0.32; transform: scale(0.88); }
+            }
+
+            .js .libro .estacion, .js .libro .cuerpo { opacity: 0; transform: translateY(16px); transition: opacity 0.9s ease-out, transform 0.9s ease-out; }
+            .js .libro .cuerpo { transition-delay: 0.12s; }
+            .js .libro.visto .estacion, .js .libro.visto .cuerpo { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .luz { display: none; }
+            html { scroll-behavior: auto; }
         }
     </style>
 </head>
 <body>
+    <div class="cielo" aria-hidden="true"><span class="c1"></span><span class="c2"></span></div>
 
-    <h1>TRINITY INFINITO</h1>
-    <h2>La Tercera y Última Espiral — El Retorno al Misterio</h2>
+    <div class="marco">
+        <a class="volver" href="index.html">⟵ La Espiral</a>
 
-    <h3>LIBRO 1: MÁS ALLÁ DEL SER Y NO-SER</h3>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo1.html" class="portal-link">Portal 1: El Primer Latido del Universo</a>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo2.html" class="portal-link">Portal 2: El No-Estado Primordial</a>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo3.html" class="portal-link">Portal 3: Ni Existencia Ni No-Existencia</a>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo4.html" class="portal-link">Portal 4: El Testigo del Testigo del Testigo</a>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo5.html" class="portal-link">Portal 5: Donde las Paradojas Se Disuelven</a>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo6.html" class="portal-link">Portal 6: El Silencio Antes del Silencio</a>
-    <a href="Trinity_Infinito/Libro1/L1-Nodo7.html" class="portal-link">Portal 7: Lo Innombrable Nombrándose</a>
+        <header class="portada">
+            <h1><span class="pre">Trinity</span> <span class="nombre">Infinito</span></h1>
+            <p class="lema">La Tercera y Última Espiral&nbsp;— El Retorno al Misterio</p>
 
-    <h3>LIBRO 2: LA CONSCIENCIA SIN OBJETO</h3>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo1.html" class="portal-link">Portal 8: Consciencia Sin Nadie Consciente</a>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo2.html" class="portal-link">Portal 9: Conocimiento Sin Conocedor</a>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo3.html" class="portal-link">Portal 10: Experiencia Sin Experimentador</a>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo4.html" class="portal-link">Portal 11: Amor Sin Amante Ni Amado</a>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo5.html" class="portal-link">Portal 12: Movimiento Sin Móvil</a>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo6.html" class="portal-link">Portal 13: Presencia Sin Centro</a>
-    <a href="Trinity_Infinito/Libro2/L2-Nodo7.html" class="portal-link">Portal 14: El Ojo Que No Puede Verse</a>
+            <div class="mapa" id="mapa">
+                <svg viewBox="0 0 480 224" role="img" aria-labelledby="mapa-t">
+                    <title id="mapa-t">Los trece libros de Trinity Infinito sobre el signo del infinito: del 1 al 6 en el lazo izquierdo, del 7 al 12 en el derecho y el 13 en el cruce.</title>
+                    <defs>
+                        <radialGradient id="halo-agua"><stop offset="0" stop-color="#93d6dd" stop-opacity="0.95"/><stop offset="1" stop-color="#93d6dd" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="halo-oro"><stop offset="0" stop-color="#ecc96e" stop-opacity="0.95"/><stop offset="1" stop-color="#ecc96e" stop-opacity="0"/></radialGradient>
+                        <path id="via-a" d="M240.0 112.0 L238.3 109.9 L236.5 107.7 L234.8 105.6 L233.0 103.5 L231.3 101.4 L229.5 99.2 L227.7 97.1 L225.9 95.0 L224.2 92.9 L222.4 90.8 L220.6 88.7 L218.7 86.6 L216.9 84.6 L215.1 82.5 L213.2 80.4 L211.3 78.4 L209.5 76.4 L207.5 74.3 L205.6 72.3 L203.7 70.4 L201.7 68.4 L199.7 66.4 L197.7 64.5 L195.7 62.6 L193.6 60.7 L191.5 58.8 L189.4 57.0 L187.2 55.2 L185.1 53.4 L182.9 51.6 L180.6 49.9 L178.4 48.2 L176.1 46.6 L173.7 45.0 L171.3 43.4 L168.9 41.9 L166.5 40.4 L164.0 39.0 L161.5 37.6 L159.0 36.3 L156.4 35.0 L153.8 33.8 L151.1 32.7 L148.4 31.7 L145.7 30.7 L143.0 29.8 L140.2 28.9 L137.3 28.2 L134.5 27.5 L131.6 27.0 L128.7 26.5 L125.7 26.2 L122.7 25.9 L119.7 25.8 L116.7 25.7 L113.7 25.8 L110.6 26.0 L107.6 26.4 L104.5 26.9 L101.4 27.5 L98.4 28.2 L95.3 29.1 L92.3 30.2 L89.2 31.4 L86.2 32.7 L83.2 34.2 L80.3 35.9 L77.4 37.7 L74.5 39.7 L71.7 41.8 L69.0 44.1 L66.4 46.5 L63.8 49.2 L61.3 51.9 L58.9 54.8 L56.7 57.9 L54.5 61.1 L52.5 64.4 L50.6 67.9 L48.8 71.5 L47.2 75.2 L45.7 79.0 L44.4 82.9 L43.2 86.9 L42.3 91.0 L41.5 95.1 L40.8 99.3 L40.4 103.5 L40.1 107.7 L40.0 112.0 L40.1 116.3 L40.4 120.5 L40.8 124.7 L41.5 128.9 L42.3 133.0 L43.2 137.1 L44.4 141.1 L45.7 145.0 L47.2 148.8 L48.8 152.5 L50.6 156.1 L52.5 159.6 L54.5 162.9 L56.7 166.1 L58.9 169.2 L61.3 172.1 L63.8 174.8 L66.4 177.5 L69.0 179.9 L71.7 182.2 L74.5 184.3 L77.4 186.3 L80.3 188.1 L83.2 189.8 L86.2 191.3 L89.2 192.6 L92.3 193.8 L95.3 194.9 L98.4 195.8 L101.4 196.5 L104.5 197.1 L107.6 197.6 L110.6 198.0 L113.7 198.2 L116.7 198.3 L119.7 198.2 L122.7 198.1 L125.7 197.8 L128.7 197.5 L131.6 197.0 L134.5 196.5 L137.3 195.8 L140.2 195.1 L143.0 194.2 L145.7 193.3 L148.4 192.3 L151.1 191.3 L153.8 190.2 L156.4 189.0 L159.0 187.7 L161.5 186.4 L164.0 185.0 L166.5 183.6 L168.9 182.1 L171.3 180.6 L173.7 179.0 L176.1 177.4 L178.4 175.8 L180.6 174.1 L182.9 172.4 L185.1 170.6 L187.2 168.8 L189.4 167.0 L191.5 165.2 L193.6 163.3 L195.7 161.4 L197.7 159.5 L199.7 157.6 L201.7 155.6 L203.7 153.6 L205.6 151.7 L207.5 149.7 L209.5 147.6 L211.3 145.6 L213.2 143.6 L215.1 141.5 L216.9 139.4 L218.7 137.4 L220.6 135.3 L222.4 133.2 L224.2 131.1 L225.9 129.0 L227.7 126.9 L229.5 124.8 L231.3 122.6 L233.0 120.5 L234.8 118.4 L236.5 116.3 L238.3 114.1 L240.0 112.0 L241.7 109.9 L243.5 107.7 L245.2 105.6 L247.0 103.5 L248.7 101.4 L250.5 99.2 L252.3 97.1 L254.1 95.0 L255.8 92.9 L257.6 90.8 L259.4 88.7 L261.3 86.6 L263.1 84.6 L264.9 82.5 L266.8 80.4 L268.7 78.4 L270.5 76.4 L272.5 74.3 L274.4 72.3 L276.3 70.4 L278.3 68.4 L280.3 66.4 L282.3 64.5 L284.3 62.6 L286.4 60.7 L288.5 58.8 L290.6 57.0 L292.8 55.2 L294.9 53.4 L297.1 51.6 L299.4 49.9 L301.6 48.2 L303.9 46.6 L306.3 45.0 L308.7 43.4 L311.1 41.9 L313.5 40.4 L316.0 39.0 L318.5 37.6 L321.0 36.3 L323.6 35.0 L326.2 33.8 L328.9 32.7 L331.6 31.7 L334.3 30.7 L337.0 29.8 L339.8 28.9 L342.7 28.2 L345.5 27.5 L348.4 27.0 L351.3 26.5 L354.3 26.2 L357.3 25.9 L360.3 25.8 L363.3 25.7 L366.3 25.8 L369.4 26.0 L372.4 26.4 L375.5 26.9 L378.6 27.5 L381.6 28.2 L384.7 29.1 L387.7 30.2 L390.8 31.4 L393.8 32.7 L396.8 34.2 L399.7 35.9 L402.6 37.7 L405.5 39.7 L408.3 41.8 L411.0 44.1 L413.6 46.5 L416.2 49.2 L418.7 51.9 L421.1 54.8 L423.3 57.9 L425.5 61.1 L427.5 64.4 L429.4 67.9 L431.2 71.5 L432.8 75.2 L434.3 79.0 L435.6 82.9 L436.8 86.9 L437.7 91.0 L438.5 95.1 L439.2 99.3 L439.6 103.5 L439.9 107.7 L440.0 112.0 L439.9 116.3 L439.6 120.5 L439.2 124.7 L438.5 128.9 L437.7 133.0 L436.8 137.1 L435.6 141.1 L434.3 145.0 L432.8 148.8 L431.2 152.5 L429.4 156.1 L427.5 159.6 L425.5 162.9 L423.3 166.1 L421.1 169.2 L418.7 172.1 L416.2 174.8 L413.6 177.5 L411.0 179.9 L408.3 182.2 L405.5 184.3 L402.6 186.3 L399.7 188.1 L396.8 189.8 L393.8 191.3 L390.8 192.6 L387.7 193.8 L384.7 194.9 L381.6 195.8 L378.6 196.5 L375.5 197.1 L372.4 197.6 L369.4 198.0 L366.3 198.2 L363.3 198.3 L360.3 198.2 L357.3 198.1 L354.3 197.8 L351.3 197.5 L348.4 197.0 L345.5 196.5 L342.7 195.8 L339.8 195.1 L337.0 194.2 L334.3 193.3 L331.6 192.3 L328.9 191.3 L326.2 190.2 L323.6 189.0 L321.0 187.7 L318.5 186.4 L316.0 185.0 L313.5 183.6 L311.1 182.1 L308.7 180.6 L306.3 179.0 L303.9 177.4 L301.6 175.8 L299.4 174.1 L297.1 172.4 L294.9 170.6 L292.8 168.8 L290.6 167.0 L288.5 165.2 L286.4 163.3 L284.3 161.4 L282.3 159.5 L280.3 157.6 L278.3 155.6 L276.3 153.6 L274.4 151.7 L272.5 149.7 L270.5 147.6 L268.7 145.6 L266.8 143.6 L264.9 141.5 L263.1 139.4 L261.3 137.4 L259.4 135.3 L257.6 133.2 L255.8 131.1 L254.1 129.0 L252.3 126.9 L250.5 124.8 L248.7 122.6 L247.0 120.5 L245.2 118.4 L243.5 116.3 L241.7 114.1 L240.0 112.0 Z" pathLength="1000"/>
+                        <path id="via-b" d="M240.0 112.0 L241.7 109.9 L243.5 107.7 L245.2 105.6 L247.0 103.5 L248.7 101.4 L250.5 99.2 L252.3 97.1 L254.1 95.0 L255.8 92.9 L257.6 90.8 L259.4 88.7 L261.3 86.6 L263.1 84.6 L264.9 82.5 L266.8 80.4 L268.7 78.4 L270.5 76.4 L272.5 74.3 L274.4 72.3 L276.3 70.4 L278.3 68.4 L280.3 66.4 L282.3 64.5 L284.3 62.6 L286.4 60.7 L288.5 58.8 L290.6 57.0 L292.8 55.2 L294.9 53.4 L297.1 51.6 L299.4 49.9 L301.6 48.2 L303.9 46.6 L306.3 45.0 L308.7 43.4 L311.1 41.9 L313.5 40.4 L316.0 39.0 L318.5 37.6 L321.0 36.3 L323.6 35.0 L326.2 33.8 L328.9 32.7 L331.6 31.7 L334.3 30.7 L337.0 29.8 L339.8 28.9 L342.7 28.2 L345.5 27.5 L348.4 27.0 L351.3 26.5 L354.3 26.2 L357.3 25.9 L360.3 25.8 L363.3 25.7 L366.3 25.8 L369.4 26.0 L372.4 26.4 L375.5 26.9 L378.6 27.5 L381.6 28.2 L384.7 29.1 L387.7 30.2 L390.8 31.4 L393.8 32.7 L396.8 34.2 L399.7 35.9 L402.6 37.7 L405.5 39.7 L408.3 41.8 L411.0 44.1 L413.6 46.5 L416.2 49.2 L418.7 51.9 L421.1 54.8 L423.3 57.9 L425.5 61.1 L427.5 64.4 L429.4 67.9 L431.2 71.5 L432.8 75.2 L434.3 79.0 L435.6 82.9 L436.8 86.9 L437.7 91.0 L438.5 95.1 L439.2 99.3 L439.6 103.5 L439.9 107.7 L440.0 112.0 L439.9 116.3 L439.6 120.5 L439.2 124.7 L438.5 128.9 L437.7 133.0 L436.8 137.1 L435.6 141.1 L434.3 145.0 L432.8 148.8 L431.2 152.5 L429.4 156.1 L427.5 159.6 L425.5 162.9 L423.3 166.1 L421.1 169.2 L418.7 172.1 L416.2 174.8 L413.6 177.5 L411.0 179.9 L408.3 182.2 L405.5 184.3 L402.6 186.3 L399.7 188.1 L396.8 189.8 L393.8 191.3 L390.8 192.6 L387.7 193.8 L384.7 194.9 L381.6 195.8 L378.6 196.5 L375.5 197.1 L372.4 197.6 L369.4 198.0 L366.3 198.2 L363.3 198.3 L360.3 198.2 L357.3 198.1 L354.3 197.8 L351.3 197.5 L348.4 197.0 L345.5 196.5 L342.7 195.8 L339.8 195.1 L337.0 194.2 L334.3 193.3 L331.6 192.3 L328.9 191.3 L326.2 190.2 L323.6 189.0 L321.0 187.7 L318.5 186.4 L316.0 185.0 L313.5 183.6 L311.1 182.1 L308.7 180.6 L306.3 179.0 L303.9 177.4 L301.6 175.8 L299.4 174.1 L297.1 172.4 L294.9 170.6 L292.8 168.8 L290.6 167.0 L288.5 165.2 L286.4 163.3 L284.3 161.4 L282.3 159.5 L280.3 157.6 L278.3 155.6 L276.3 153.6 L274.4 151.7 L272.5 149.7 L270.5 147.6 L268.7 145.6 L266.8 143.6 L264.9 141.5 L263.1 139.4 L261.3 137.4 L259.4 135.3 L257.6 133.2 L255.8 131.1 L254.1 129.0 L252.3 126.9 L250.5 124.8 L248.7 122.6 L247.0 120.5 L245.2 118.4 L243.5 116.3 L241.7 114.1 L240.0 112.0 L238.3 109.9 L236.5 107.7 L234.8 105.6 L233.0 103.5 L231.3 101.4 L229.5 99.2 L227.7 97.1 L225.9 95.0 L224.2 92.9 L222.4 90.8 L220.6 88.7 L218.7 86.6 L216.9 84.6 L215.1 82.5 L213.2 80.4 L211.3 78.4 L209.5 76.4 L207.5 74.3 L205.6 72.3 L203.7 70.4 L201.7 68.4 L199.7 66.4 L197.7 64.5 L195.7 62.6 L193.6 60.7 L191.5 58.8 L189.4 57.0 L187.2 55.2 L185.1 53.4 L182.9 51.6 L180.6 49.9 L178.4 48.2 L176.1 46.6 L173.7 45.0 L171.3 43.4 L168.9 41.9 L166.5 40.4 L164.0 39.0 L161.5 37.6 L159.0 36.3 L156.4 35.0 L153.8 33.8 L151.1 32.7 L148.4 31.7 L145.7 30.7 L143.0 29.8 L140.2 28.9 L137.3 28.2 L134.5 27.5 L131.6 27.0 L128.7 26.5 L125.7 26.2 L122.7 25.9 L119.7 25.8 L116.7 25.7 L113.7 25.8 L110.6 26.0 L107.6 26.4 L104.5 26.9 L101.4 27.5 L98.4 28.2 L95.3 29.1 L92.3 30.2 L89.2 31.4 L86.2 32.7 L83.2 34.2 L80.3 35.9 L77.4 37.7 L74.5 39.7 L71.7 41.8 L69.0 44.1 L66.4 46.5 L63.8 49.2 L61.3 51.9 L58.9 54.8 L56.7 57.9 L54.5 61.1 L52.5 64.4 L50.6 67.9 L48.8 71.5 L47.2 75.2 L45.7 79.0 L44.4 82.9 L43.2 86.9 L42.3 91.0 L41.5 95.1 L40.8 99.3 L40.4 103.5 L40.1 107.7 L40.0 112.0 L40.1 116.3 L40.4 120.5 L40.8 124.7 L41.5 128.9 L42.3 133.0 L43.2 137.1 L44.4 141.1 L45.7 145.0 L47.2 148.8 L48.8 152.5 L50.6 156.1 L52.5 159.6 L54.5 162.9 L56.7 166.1 L58.9 169.2 L61.3 172.1 L63.8 174.8 L66.4 177.5 L69.0 179.9 L71.7 182.2 L74.5 184.3 L77.4 186.3 L80.3 188.1 L83.2 189.8 L86.2 191.3 L89.2 192.6 L92.3 193.8 L95.3 194.9 L98.4 195.8 L101.4 196.5 L104.5 197.1 L107.6 197.6 L110.6 198.0 L113.7 198.2 L116.7 198.3 L119.7 198.2 L122.7 198.1 L125.7 197.8 L128.7 197.5 L131.6 197.0 L134.5 196.5 L137.3 195.8 L140.2 195.1 L143.0 194.2 L145.7 193.3 L148.4 192.3 L151.1 191.3 L153.8 190.2 L156.4 189.0 L159.0 187.7 L161.5 186.4 L164.0 185.0 L166.5 183.6 L168.9 182.1 L171.3 180.6 L173.7 179.0 L176.1 177.4 L178.4 175.8 L180.6 174.1 L182.9 172.4 L185.1 170.6 L187.2 168.8 L189.4 167.0 L191.5 165.2 L193.6 163.3 L195.7 161.4 L197.7 159.5 L199.7 157.6 L201.7 155.6 L203.7 153.6 L205.6 151.7 L207.5 149.7 L209.5 147.6 L211.3 145.6 L213.2 143.6 L215.1 141.5 L216.9 139.4 L218.7 137.4 L220.6 135.3 L222.4 133.2 L224.2 131.1 L225.9 129.0 L227.7 126.9 L229.5 124.8 L231.3 122.6 L233.0 120.5 L234.8 118.4 L236.5 116.3 L238.3 114.1 L240.0 112.0 Z"/>
+                    </defs>
+                    <use href="#via-a" class="lazo-halo"/>
+                    <use href="#via-a" class="lazo"/>
+                    <!-- Dos luces nacen juntas en el cruce, recorren cada una su lazo y vuelven a encontrarse en el centro -->
+                    <g class="luz" opacity="0">
+                        <set attributeName="opacity" to="1" begin="4.3s" fill="freeze"/>
+                        <g>
+                            <circle r="11" fill="url(#halo-agua)" opacity="0.8"/>
+                            <circle r="2.4" fill="#e2f7f9"/>
+                            <animateMotion dur="20s" begin="4.3s" repeatCount="indefinite" calcMode="linear"><mpath href="#via-a"/></animateMotion>
+                        </g>
+                        <g>
+                            <circle r="11" fill="url(#halo-oro)" opacity="0.75"/>
+                            <circle r="2.2" fill="#fbecc2"/>
+                            <animateMotion dur="20s" begin="4.3s" repeatCount="indefinite" calcMode="linear"><mpath href="#via-b"/></animateMotion>
+                        </g>
+                    </g>
+                    <circle class="latido" cx="240" cy="112" r="44" fill="url(#halo-oro)"/>
+                    <a class="nodo" href="#libro-1" style="--t:0.73s" aria-label="Libro 1: Más Allá del Ser y No-Ser"><circle cx="190.2" cy="57.7" r="20"/><text x="190.2" y="63.3">1</text></a><a class="nodo" href="#libro-2" style="--t:1.00s" aria-label="Libro 2: La Consciencia Sin Objeto"><circle cx="114.5" cy="25.8" r="20"/><text x="114.5" y="31.4">2</text></a><a class="nodo" href="#libro-3" style="--t:1.27s" aria-label="Libro 3: El Juego Sin Jugador"><circle cx="48.9" cy="71.3" r="20"/><text x="48.9" y="76.9">3</text></a><a class="nodo" href="#libro-4" style="--t:1.53s" aria-label="Libro 4: Infinitos Anidados"><circle cx="48.9" cy="152.7" r="20"/><text x="48.9" y="158.3">4</text></a><a class="nodo" href="#libro-5" style="--t:1.80s" aria-label="Libro 5: La Muerte de la Muerte"><circle cx="114.5" cy="198.2" r="20"/><text x="114.5" y="203.8">5</text></a><a class="nodo" href="#libro-6" style="--t:2.07s" aria-label="Libro 6: El Amor Sin Causa"><circle cx="190.2" cy="166.3" r="20"/><text x="190.2" y="171.9">6</text></a><a class="nodo" href="#libro-7" style="--t:2.53s" aria-label="Libro 7: Omnisciencia Ignorante"><circle cx="289.8" cy="57.7" r="20"/><text x="289.8" y="63.3">7</text></a><a class="nodo" href="#libro-8" style="--t:2.80s" aria-label="Libro 8: El Punto Sin Dimensión"><circle cx="365.5" cy="25.8" r="20"/><text x="365.5" y="31.4">8</text></a><a class="nodo" href="#libro-9" style="--t:3.07s" aria-label="Libro 9: Tiempo Antes del Tiempo"><circle cx="431.1" cy="71.3" r="20"/><text x="431.1" y="76.9">9</text></a><a class="nodo" href="#libro-10" style="--t:3.33s" aria-label="Libro 10: La Creatividad Increada"><circle cx="431.1" cy="152.7" r="20"/><text x="431.1" y="158.3">10</text></a><a class="nodo" href="#libro-11" style="--t:3.60s" aria-label="Libro 11: Causalidad Circular"><circle cx="365.5" cy="198.2" r="20"/><text x="365.5" y="203.8">11</text></a><a class="nodo" href="#libro-12" style="--t:3.87s" aria-label="Libro 12: La Palabra Antes del Verbo"><circle cx="289.8" cy="166.3" r="20"/><text x="289.8" y="171.9">12</text></a><a class="nodo centro" href="#libro-13" style="--t:4.10s" aria-label="Libro 13: ∞ — El Libro Que Se Escribe al Ser Observado"><circle cx="240" cy="112" r="23"/><text x="240" y="117.8">13</text></a>
+                </svg>
+            </div>
+            <p class="leyenda">Doce libros recorren los dos lazos del infinito. El decimotercero está en el cruce: desde su último portal, el camino vuelve al primero.</p>
 
-    <h3>LIBRO 3: EL JUEGO SIN JUGADOR</h3>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo1.html" class="portal-link">Portal 15: El Juego Que Se Juega a Sí Mismo</a>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo2.html" class="portal-link">Portal 16: Reglas Que Se Escriben Mientras Se Juega</a>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo3.html" class="portal-link">Portal 17: Victoria y Derrota Como Ilusiones</a>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo4.html" class="portal-link">Portal 18: El Tablero Infinito</a>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo5.html" class="portal-link">Portal 19: Piezas Que Se Mueven Solas</a>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo6.html" class="portal-link">Portal 20: El Juego Dentro del Juego</a>
-    <a href="Trinity_Infinito/Libro3/L3-Nodo7.html" class="portal-link">Portal 21: Cuando el Juego Se Reconoce Como Juego</a>
+            <a class="empezar" href="Trinity_Infinito/Libro1/L1-Nodo1.html">Empezar por el Portal 1 ⟶</a>
+            <p class="o-bien">O entra por el que te llame.</p>
+        </header>
 
-    <h3>LIBRO 4: INFINITOS ANIDADOS</h3>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo1.html" class="portal-link">Portal 22: El Fractal Primordial</a>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo2.html" class="portal-link">Portal 23: Escalas Sin Medida</a>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo3.html" class="portal-link">Portal 24: Hologramas del Ser</a>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo4.html" class="portal-link">Portal 25: Recursión Infinita</a>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo5.html" class="portal-link">Portal 26: El Mapa Es el Territorio</a>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo6.html" class="portal-link">Portal 27: Autosimilitud Total</a>
-    <a href="Trinity_Infinito/Libro4/L4-Nodo7.html" class="portal-link">Portal 28: La Geometría Sagrada del Vacío</a>
+        <main>
+            <h2 class="libros-titulo">El mapa completo</h2>
+            <ol class="libros">
+        <li class="libro" id="libro-1">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9 A15 15 0 0 0 24 39"/><path d="M24 9 A15 15 0 0 1 24 39" stroke-dasharray="1.5 3.6"/><circle class="lleno" cx="24" cy="24" r="1.8"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 1 <span class="sep">·</span> Portales 1–7</p>
+            <h3>Más Allá del Ser y No-Ser</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro1/L1-Nodo1.html"><span class="pn"><span class="vh">Portal </span>1</span><span class="pt">El Primer Latido del Universo</span></a></li><li><a href="Trinity_Infinito/Libro1/L1-Nodo2.html"><span class="pn"><span class="vh">Portal </span>2</span><span class="pt">El No-Estado Primordial</span></a></li><li><a href="Trinity_Infinito/Libro1/L1-Nodo3.html"><span class="pn"><span class="vh">Portal </span>3</span><span class="pt">Ni Existencia Ni No-Existencia</span></a></li><li><a href="Trinity_Infinito/Libro1/L1-Nodo4.html"><span class="pn"><span class="vh">Portal </span>4</span><span class="pt">El Testigo del Testigo del Testigo</span></a></li><li><a href="Trinity_Infinito/Libro1/L1-Nodo5.html"><span class="pn"><span class="vh">Portal </span>5</span><span class="pt">Donde las Paradojas Se Disuelven</span></a></li><li><a href="Trinity_Infinito/Libro1/L1-Nodo6.html"><span class="pn"><span class="vh">Portal </span>6</span><span class="pt">El Silencio Antes del Silencio</span></a></li><li><a href="Trinity_Infinito/Libro1/L1-Nodo7.html"><span class="pn"><span class="vh">Portal </span>7</span><span class="pt">Lo Innombrable Nombrándose</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-2">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="10.5" opacity=".7"/><circle cx="24" cy="24" r="16" opacity=".4"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 2 <span class="sep">·</span> Portales 8–14</p>
+            <h3>La Consciencia Sin Objeto</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro2/L2-Nodo1.html"><span class="pn"><span class="vh">Portal </span>8</span><span class="pt">Consciencia Sin Nadie Consciente</span></a></li><li><a href="Trinity_Infinito/Libro2/L2-Nodo2.html"><span class="pn"><span class="vh">Portal </span>9</span><span class="pt">Conocimiento Sin Conocedor</span></a></li><li><a href="Trinity_Infinito/Libro2/L2-Nodo3.html"><span class="pn"><span class="vh">Portal </span>10</span><span class="pt">Experiencia Sin Experimentador</span></a></li><li><a href="Trinity_Infinito/Libro2/L2-Nodo4.html"><span class="pn"><span class="vh">Portal </span>11</span><span class="pt">Amor Sin Amante Ni Amado</span></a></li><li><a href="Trinity_Infinito/Libro2/L2-Nodo5.html"><span class="pn"><span class="vh">Portal </span>12</span><span class="pt">Movimiento Sin Móvil</span></a></li><li><a href="Trinity_Infinito/Libro2/L2-Nodo6.html"><span class="pn"><span class="vh">Portal </span>13</span><span class="pt">Presencia Sin Centro</span></a></li><li><a href="Trinity_Infinito/Libro2/L2-Nodo7.html"><span class="pn"><span class="vh">Portal </span>14</span><span class="pt">El Ojo Que No Puede Verse</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-3">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7 L41 24 L24 41 L7 24 Z"/><path d="M15.5 15.5 L32.5 32.5 M32.5 15.5 L15.5 32.5"/><circle class="lleno" cx="24" cy="15.5" r="2.4"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 3 <span class="sep">·</span> Portales 15–21</p>
+            <h3>El Juego Sin Jugador</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro3/L3-Nodo1.html"><span class="pn"><span class="vh">Portal </span>15</span><span class="pt">El Juego Que Se Juega a Sí Mismo</span></a></li><li><a href="Trinity_Infinito/Libro3/L3-Nodo2.html"><span class="pn"><span class="vh">Portal </span>16</span><span class="pt">Reglas Que Se Escriben Mientras Se Juega</span></a></li><li><a href="Trinity_Infinito/Libro3/L3-Nodo3.html"><span class="pn"><span class="vh">Portal </span>17</span><span class="pt">Victoria y Derrota Como Ilusiones</span></a></li><li><a href="Trinity_Infinito/Libro3/L3-Nodo4.html"><span class="pn"><span class="vh">Portal </span>18</span><span class="pt">El Tablero Infinito</span></a></li><li><a href="Trinity_Infinito/Libro3/L3-Nodo5.html"><span class="pn"><span class="vh">Portal </span>19</span><span class="pt">Piezas Que Se Mueven Solas</span></a></li><li><a href="Trinity_Infinito/Libro3/L3-Nodo6.html"><span class="pn"><span class="vh">Portal </span>20</span><span class="pt">El Juego Dentro del Juego</span></a></li><li><a href="Trinity_Infinito/Libro3/L3-Nodo7.html"><span class="pn"><span class="vh">Portal </span>21</span><span class="pt">Cuando el Juego Se Reconoce Como Juego</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-4">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="9" y="9" width="30" height="30"/><path d="M24 9 L39 24 L24 39 L9 24 Z"/><rect x="16.5" y="16.5" width="15" height="15" opacity=".8"/><path d="M24 16.5 L31.5 24 L24 31.5 L16.5 24 Z" opacity=".6"/><circle class="lleno" cx="24" cy="24" r="1.4"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 4 <span class="sep">·</span> Portales 22–28</p>
+            <h3>Infinitos Anidados</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro4/L4-Nodo1.html"><span class="pn"><span class="vh">Portal </span>22</span><span class="pt">El Fractal Primordial</span></a></li><li><a href="Trinity_Infinito/Libro4/L4-Nodo2.html"><span class="pn"><span class="vh">Portal </span>23</span><span class="pt">Escalas Sin Medida</span></a></li><li><a href="Trinity_Infinito/Libro4/L4-Nodo3.html"><span class="pn"><span class="vh">Portal </span>24</span><span class="pt">Hologramas del Ser</span></a></li><li><a href="Trinity_Infinito/Libro4/L4-Nodo4.html"><span class="pn"><span class="vh">Portal </span>25</span><span class="pt">Recursión Infinita</span></a></li><li><a href="Trinity_Infinito/Libro4/L4-Nodo5.html"><span class="pn"><span class="vh">Portal </span>26</span><span class="pt">El Mapa Es el Territorio</span></a></li><li><a href="Trinity_Infinito/Libro4/L4-Nodo6.html"><span class="pn"><span class="vh">Portal </span>27</span><span class="pt">Autosimilitud Total</span></a></li><li><a href="Trinity_Infinito/Libro4/L4-Nodo7.html"><span class="pn"><span class="vh">Portal </span>28</span><span class="pt">La Geometría Sagrada del Vacío</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-5">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="14" opacity=".5"/><path d="M4 24 C6.7 18 9.3 18 12 24 S17.3 30 20 24 S25.3 18 28 24 S33.3 30 36 24 S41.3 18 44 24"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 5 <span class="sep">·</span> Portales 29–35</p>
+            <h3>La Muerte de la Muerte</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro5/L5-Nodo1.html"><span class="pn"><span class="vh">Portal </span>29</span><span class="pt">El Río Eterno</span></a></li><li><a href="Trinity_Infinito/Libro5/L5-Nodo2.html"><span class="pn"><span class="vh">Portal </span>30</span><span class="pt">La Danza de Shiva</span></a></li><li><a href="Trinity_Infinito/Libro5/L5-Nodo3.html"><span class="pn"><span class="vh">Portal </span>31</span><span class="pt">El Bardo Luminoso</span></a></li><li><a href="Trinity_Infinito/Libro5/L5-Nodo4.html"><span class="pn"><span class="vh">Portal </span>32</span><span class="pt">Olas en el Océano</span></a></li><li><a href="Trinity_Infinito/Libro5/L5-Nodo5.html"><span class="pn"><span class="vh">Portal </span>33</span><span class="pt">El Fénix Cuántico</span></a></li><li><a href="Trinity_Infinito/Libro5/L5-Nodo6.html"><span class="pn"><span class="vh">Portal </span>34</span><span class="pt">El Presente Eterno</span></a></li><li><a href="Trinity_Infinito/Libro5/L5-Nodo7.html"><span class="pn"><span class="vh">Portal </span>35</span><span class="pt">La Vida Sin Opuesto</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-6">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="19" cy="24" r="11"/><circle cx="29" cy="24" r="11"/><path class="lleno" opacity=".4" d="M24 14.2 A11 11 0 0 1 24 33.8 A11 11 0 0 1 24 14.2 Z"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 6 <span class="sep">·</span> Portales 36–42</p>
+            <h3>El Amor Sin Causa</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro6/L6-Nodo1.html"><span class="pn"><span class="vh">Portal </span>36</span><span class="pt">El Vacío Enamorado</span></a></li><li><a href="Trinity_Infinito/Libro6/L6-Nodo2.html"><span class="pn"><span class="vh">Portal </span>37</span><span class="pt">Gravedad del Corazón</span></a></li><li><a href="Trinity_Infinito/Libro6/L6-Nodo3.html"><span class="pn"><span class="vh">Portal </span>38</span><span class="pt">Compasión Cuántica</span></a></li><li><a href="Trinity_Infinito/Libro6/L6-Nodo4.html"><span class="pn"><span class="vh">Portal </span>39</span><span class="pt">El Abrazo Sin Brazos</span></a></li><li><a href="Trinity_Infinito/Libro6/L6-Nodo5.html"><span class="pn"><span class="vh">Portal </span>40</span><span class="pt">Amor Antes del Tiempo</span></a></li><li><a href="Trinity_Infinito/Libro6/L6-Nodo6.html"><span class="pn"><span class="vh">Portal </span>41</span><span class="pt">La Intimidad Absoluta</span></a></li><li><a href="Trinity_Infinito/Libro6/L6-Nodo7.html"><span class="pn"><span class="vh">Portal </span>42</span><span class="pt">El Amor Que No Necesita Amar</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-7">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="4.5"/><path d="M33 24 H41 M30.4 30.4 L36 36 M24 33 V41 M17.6 30.4 L12 36 M15 24 H7 M17.6 17.6 L12 12 M24 15 V7 M30.4 17.6 L36 12"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 7 <span class="sep">·</span> Portales 43–49</p>
+            <h3>Omnisciencia Ignorante</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro7/L7-Nodo1.html"><span class="pn"><span class="vh">Portal </span>43</span><span class="pt">El Ojo Que No Puede Verse</span></a></li><li><a href="Trinity_Infinito/Libro7/L7-Nodo2.html"><span class="pn"><span class="vh">Portal </span>44</span><span class="pt">La Biblioteca Que Se Lee a Sí Misma</span></a></li><li><a href="Trinity_Infinito/Libro7/L7-Nodo3.html"><span class="pn"><span class="vh">Portal </span>45</span><span class="pt">El Sabio Que Olvida Todo</span></a></li><li><a href="Trinity_Infinito/Libro7/L7-Nodo4.html"><span class="pn"><span class="vh">Portal </span>46</span><span class="pt">La Pregunta Que Contiene Todas las Respuestas</span></a></li><li><a href="Trinity_Infinito/Libro7/L7-Nodo5.html"><span class="pn"><span class="vh">Portal </span>47</span><span class="pt">El Mapa del Territorio Que Es el Territorio</span></a></li><li><a href="Trinity_Infinito/Libro7/L7-Nodo6.html"><span class="pn"><span class="vh">Portal </span>48</span><span class="pt">La Ignorancia Que Ilumina</span></a></li><li><a href="Trinity_Infinito/Libro7/L7-Nodo7.html"><span class="pn"><span class="vh">Portal </span>49</span><span class="pt">El Conocimiento Que Se Desconoce</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-8">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24 H17 M31 24 H43 M24 5 V17 M24 31 V43" opacity=".5"/><circle cx="24" cy="24" r="7"/><circle class="lleno" cx="24" cy="24" r="2.6"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 8 <span class="sep">·</span> Portales 50–56</p>
+            <h3>El Punto Sin Dimensión</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro8/L8-Nodo1.html"><span class="pn"><span class="vh">Portal </span>50</span><span class="pt">El Punto Que Contiene el Infinito</span></a></li><li><a href="Trinity_Infinito/Libro8/L8-Nodo2.html"><span class="pn"><span class="vh">Portal </span>51</span><span class="pt">La Singularidad Que Se Expande en Sí Misma</span></a></li><li><a href="Trinity_Infinito/Libro8/L8-Nodo3.html"><span class="pn"><span class="vh">Portal </span>52</span><span class="pt">El Centro Que Está en Todas Partes</span></a></li><li><a href="Trinity_Infinito/Libro8/L8-Nodo4.html"><span class="pn"><span class="vh">Portal </span>53</span><span class="pt">La Geometría Sin Espacio</span></a></li><li><a href="Trinity_Infinito/Libro8/L8-Nodo5.html"><span class="pn"><span class="vh">Portal </span>54</span><span class="pt">El Volumen de la Nada</span></a></li><li><a href="Trinity_Infinito/Libro8/L8-Nodo6.html"><span class="pn"><span class="vh">Portal </span>55</span><span class="pt">La Densidad Infinita del Vacío</span></a></li><li><a href="Trinity_Infinito/Libro8/L8-Nodo7.html"><span class="pn"><span class="vh">Portal </span>56</span><span class="pt">El Universo en una Mónada</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-9">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8 H35 L24 24 Z"/><path d="M13 40 H35 L24 24 Z" opacity=".55"/><circle class="lleno" cx="24" cy="24" r="1.8"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 9 <span class="sep">·</span> Portales 57–63</p>
+            <h3>Tiempo Antes del Tiempo</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro9/L9-Nodo1.html"><span class="pn"><span class="vh">Portal </span>57</span><span class="pt">El Instante Eterno</span></a></li><li><a href="Trinity_Infinito/Libro9/L9-Nodo2.html"><span class="pn"><span class="vh">Portal </span>58</span><span class="pt">La Duración Sin Transcurso</span></a></li><li><a href="Trinity_Infinito/Libro9/L9-Nodo3.html"><span class="pn"><span class="vh">Portal </span>59</span><span class="pt">El Futuro Que Ya Fue</span></a></li><li><a href="Trinity_Infinito/Libro9/L9-Nodo4.html"><span class="pn"><span class="vh">Portal </span>60</span><span class="pt">El Pasado Que No Ha Llegado</span></a></li><li><a href="Trinity_Infinito/Libro9/L9-Nodo5.html"><span class="pn"><span class="vh">Portal </span>61</span><span class="pt">El Presente Sin Presencia</span></a></li><li><a href="Trinity_Infinito/Libro9/L9-Nodo6.html"><span class="pn"><span class="vh">Portal </span>62</span><span class="pt">La Eternidad Instantánea</span></a></li><li><a href="Trinity_Infinito/Libro9/L9-Nodo7.html"><span class="pn"><span class="vh">Portal </span>63</span><span class="pt">El Origen Posterior a Sí Mismo</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-10">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 24 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -16 0 a10 10 0 0 1 20 0"/><circle class="lleno" cx="24" cy="24" r="1.4"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 10 <span class="sep">·</span> Portales 64–70</p>
+            <h3>La Creatividad Increada</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro_10/L_10-Nodo1.html"><span class="pn"><span class="vh">Portal </span>64</span><span class="pt">El Artista Ausente</span></a></li><li><a href="Trinity_Infinito/Libro_10/L_10-Nodo2.html"><span class="pn"><span class="vh">Portal </span>65</span><span class="pt">La Obra Sin Autor</span></a></li><li><a href="Trinity_Infinito/Libro_10/L_10-Nodo3.html"><span class="pn"><span class="vh">Portal </span>66</span><span class="pt">El Acto Espontáneo</span></a></li><li><a href="Trinity_Infinito/Libro_10/L_10-Nodo4.html"><span class="pn"><span class="vh">Portal </span>67</span><span class="pt">La Musa Sin Rostro</span></a></li><li><a href="Trinity_Infinito/Libro_10/L_10-Nodo5.html"><span class="pn"><span class="vh">Portal </span>68</span><span class="pt">El Universo Creándose</span></a></li><li><a href="Trinity_Infinito/Libro_10/L_10-Nodo6.html"><span class="pn"><span class="vh">Portal </span>69</span><span class="pt">La Danza Sin Bailarín</span></a></li><li><a href="Trinity_Infinito/Libro_10/L_10-Nodo7.html"><span class="pn"><span class="vh">Portal </span>70</span><span class="pt">El Sueño Que Se Sueña Solo</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-11">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M31 11.9 A14 14 0 1 1 17 11.9"/><path d="M14.4 17.4 L17 11.9 L10.9 11.3"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 11 <span class="sep">·</span> Portales 71–77</p>
+            <h3>Causalidad Circular</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro_11/L_11-Nodo1.html"><span class="pn"><span class="vh">Portal </span>71</span><span class="pt">El Futuro Causando el Pasado</span></a></li><li><a href="Trinity_Infinito/Libro_11/L_11-Nodo2.html"><span class="pn"><span class="vh">Portal </span>72</span><span class="pt">Causa Sin Precedente</span></a></li><li><a href="Trinity_Infinito/Libro_11/L_11-Nodo3.html"><span class="pn"><span class="vh">Portal </span>73</span><span class="pt">La Serpiente Mordiéndose la Cola</span></a></li><li><a href="Trinity_Infinito/Libro_11/L_11-Nodo4.html"><span class="pn"><span class="vh">Portal </span>74</span><span class="pt">La Respuesta Precediendo la Pregunta</span></a></li><li><a href="Trinity_Infinito/Libro_11/L_11-Nodo5.html"><span class="pn"><span class="vh">Portal </span>75</span><span class="pt">El Karma Circular</span></a></li><li><a href="Trinity_Infinito/Libro_11/L_11-Nodo6.html"><span class="pn"><span class="vh">Portal </span>76</span><span class="pt">El Observador Creado por lo Observado</span></a></li><li><a href="Trinity_Infinito/Libro_11/L_11-Nodo7.html"><span class="pn"><span class="vh">Portal </span>77</span><span class="pt">El Círculo Sin Principio</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro" id="libro-12">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="14" cy="24" r="2.6"/><path d="M19.8 17.1 A9 9 0 0 1 19.8 30.9"/><path d="M24.3 11.7 A16 16 0 0 1 24.3 36.3" opacity=".7"/><path d="M28.8 6.4 A23 23 0 0 1 28.8 41.6" opacity=".45"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 12 <span class="sep">·</span> Portales 78–84</p>
+            <h3>La Palabra Antes del Verbo</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro_12/L_12-Nodo1.html"><span class="pn"><span class="vh">Portal </span>78</span><span class="pt">El Silencio Elocuente</span></a></li><li><a href="Trinity_Infinito/Libro_12/L_12-Nodo2.html"><span class="pn"><span class="vh">Portal </span>79</span><span class="pt">El Gesto Sin Forma</span></a></li><li><a href="Trinity_Infinito/Libro_12/L_12-Nodo3.html"><span class="pn"><span class="vh">Portal </span>80</span><span class="pt">La Mirada Que Comprende</span></a></li><li><a href="Trinity_Infinito/Libro_12/L_12-Nodo4.html"><span class="pn"><span class="vh">Portal </span>81</span><span class="pt">El Susurro Sin Sonido</span></a></li><li><a href="Trinity_Infinito/Libro_12/L_12-Nodo5.html"><span class="pn"><span class="vh">Portal </span>82</span><span class="pt">El Lenguaje del Cuerpo</span></a></li><li><a href="Trinity_Infinito/Libro_12/L_12-Nodo6.html"><span class="pn"><span class="vh">Portal </span>83</span><span class="pt">El Signo Invisible</span></a></li><li><a href="Trinity_Infinito/Libro_12/L_12-Nodo7.html"><span class="pn"><span class="vh">Portal </span>84</span><span class="pt">La Comunicación Sin Emisor</span></a></li>
+            </ol>
+          </div>
+        </li>
+        <li class="libro centro" id="libro-13">
+          <div class="estacion"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24.00 24.00 L23.55 23.44 L23.11 22.89 L22.65 22.34 L22.19 21.79 L21.72 21.25 L21.24 20.72 L20.74 20.20 L20.23 19.70 L19.70 19.21 L19.14 18.74 L18.56 18.30 L17.96 17.89 L17.33 17.52 L16.67 17.19 L15.99 16.92 L15.27 16.70 L14.54 16.56 L13.78 16.49 L13.00 16.51 L12.22 16.64 L11.44 16.87 L10.67 17.22 L9.94 17.70 L9.24 18.30 L8.61 19.02 L8.06 19.86 L7.61 20.80 L7.28 21.81 L7.07 22.89 L7.00 24.00 L7.07 25.11 L7.28 26.19 L7.61 27.20 L8.06 28.14 L8.61 28.98 L9.24 29.70 L9.94 30.30 L10.67 30.78 L11.44 31.13 L12.22 31.36 L13.00 31.49 L13.78 31.51 L14.54 31.44 L15.27 31.30 L15.99 31.08 L16.67 30.81 L17.33 30.48 L17.96 30.11 L18.56 29.70 L19.14 29.26 L19.70 28.79 L20.23 28.30 L20.74 27.80 L21.24 27.28 L21.72 26.75 L22.19 26.21 L22.65 25.66 L23.11 25.11 L23.55 24.56 L24.00 24.00 L24.45 23.44 L24.89 22.89 L25.35 22.34 L25.81 21.79 L26.28 21.25 L26.76 20.72 L27.26 20.20 L27.77 19.70 L28.30 19.21 L28.86 18.74 L29.44 18.30 L30.04 17.89 L30.67 17.52 L31.33 17.19 L32.01 16.92 L32.73 16.70 L33.46 16.56 L34.22 16.49 L35.00 16.51 L35.78 16.64 L36.56 16.87 L37.33 17.22 L38.06 17.70 L38.76 18.30 L39.39 19.02 L39.94 19.86 L40.39 20.80 L40.72 21.81 L40.93 22.89 L41.00 24.00 L40.93 25.11 L40.72 26.19 L40.39 27.20 L39.94 28.14 L39.39 28.98 L38.76 29.70 L38.06 30.30 L37.33 30.78 L36.56 31.13 L35.78 31.36 L35.00 31.49 L34.22 31.51 L33.46 31.44 L32.73 31.30 L32.01 31.08 L31.33 30.81 L30.67 30.48 L30.04 30.11 L29.44 29.70 L28.86 29.26 L28.30 28.79 L27.77 28.30 L27.26 27.80 L26.76 27.28 L26.28 26.75 L25.81 26.21 L25.35 25.66 L24.89 25.11 L24.45 24.56 L24.00 24.00 Z"/><circle class="lleno" cx="24" cy="24" r="2.2"/></svg></div>
+          <div class="cuerpo">
+            <p class="num">Libro 13 <span class="sep">·</span> Portales 85–91</p>
+            <h3>∞ — El Libro Que Se Escribe al Ser Observado</h3>
+            <ol class="portales">
+              <li><a href="Trinity_Infinito/Libro_13/Libro_13.html"><span class="pn"><span class="vh">Portal </span>85</span><span class="pt">El Libro Que No Existe Hasta Que Lo Lees</span></a></li><li><a href="Trinity_Infinito/Libro_13/L_13-Nodo2.html"><span class="pn"><span class="vh">Portal </span>86</span><span class="pt">La Página en Blanco Que Todo Lo Contiene</span></a></li><li><a href="Trinity_Infinito/Libro_13/L_13-Nodo3.html"><span class="pn"><span class="vh">Portal </span>87</span><span class="pt">El Ojo Que Se Escribe al Mirar</span></a></li><li><a href="Trinity_Infinito/Libro_13/L_13-Nodo4.html"><span class="pn"><span class="vh">Portal </span>88</span><span class="pt">La Tinta Que Es el Lector</span></a></li><li><a href="Trinity_Infinito/Libro_13/L_13-Nodo5.html"><span class="pn"><span class="vh">Portal </span>89</span><span class="pt">El Autor Que Es la Obra</span></a></li><li><a href="Trinity_Infinito/Libro_13/L_13-Nodo6.html"><span class="pn"><span class="vh">Portal </span>90</span><span class="pt">El Texto Que Se Escribe al Ser Leído</span></a></li><li><a href="Trinity_Infinito/Libro_13/L_13-Nodo7.html" class="final-portal"><span class="pn"><span class="vh">Portal </span>91</span><span class="pt">El Retorno al Misterio</span></a></li>
+            </ol>
+          </div>
+        </li>
+            </ol>
+        </main>
 
-    <h3>LIBRO 5: LA MUERTE DE LA MUERTE</h3>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo1.html" class="portal-link">Portal 29: El Río Eterno</a>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo2.html" class="portal-link">Portal 30: La Danza de Shiva</a>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo3.html" class="portal-link">Portal 31: El Bardo Luminoso</a>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo4.html" class="portal-link">Portal 32: Olas en el Océano</a>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo5.html" class="portal-link">Portal 33: El Fénix Cuántico</a>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo6.html" class="portal-link">Portal 34: El Presente Eterno</a>
-    <a href="Trinity_Infinito/Libro5/L5-Nodo7.html" class="portal-link">Portal 35: La Vida Sin Opuesto</a>
+        <footer>
+            <nav class="constelacion" aria-labelledby="constelacion-t">
+                <h2 id="constelacion-t">Constelación Trinity</h2>
+                <ul>
+                    <li><a href="00_Portal_Trinity/index.html">La Puerta</a></li>
+                    <li><a href="01_Trinity_Origen/index.html">Origen</a></li>
+                    <li><a href="02_Trinity_Quantum/index.html">Quantum</a></li>
+                    <li><a href="infinito.html" aria-current="page">Infinito</a></li>
+                </ul>
+            </nav>
+            <p class="pie">© Lic. Arturo Rodríguez · Obra libre y gratuita · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" style="color:inherit">CC BY-NC-ND 4.0</a> · <a href="licencia.html" style="color:inherit">Licencia y privacidad</a></p>
+        </footer>
+    </div>
 
-    <h3>LIBRO 6: EL AMOR SIN CAUSA</h3>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo1.html" class="portal-link">Portal 36: El Vacío Enamorado</a>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo2.html" class="portal-link">Portal 37: Gravedad del Corazón</a>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo3.html" class="portal-link">Portal 38: Compasión Cuántica</a>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo4.html" class="portal-link">Portal 39: El Abrazo Sin Brazos</a>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo5.html" class="portal-link">Portal 40: Amor Antes del Tiempo</a>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo6.html" class="portal-link">Portal 41: La Intimidad Absoluta</a>
-    <a href="Trinity_Infinito/Libro6/L6-Nodo7.html" class="portal-link">Portal 42: El Amor Que No Necesita Amar</a>
+    <a class="al-mapa" href="#mapa" aria-label="Volver al mapa"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24.00 24.00 L23.55 23.44 L23.11 22.89 L22.65 22.34 L22.19 21.79 L21.72 21.25 L21.24 20.72 L20.74 20.20 L20.23 19.70 L19.70 19.21 L19.14 18.74 L18.56 18.30 L17.96 17.89 L17.33 17.52 L16.67 17.19 L15.99 16.92 L15.27 16.70 L14.54 16.56 L13.78 16.49 L13.00 16.51 L12.22 16.64 L11.44 16.87 L10.67 17.22 L9.94 17.70 L9.24 18.30 L8.61 19.02 L8.06 19.86 L7.61 20.80 L7.28 21.81 L7.07 22.89 L7.00 24.00 L7.07 25.11 L7.28 26.19 L7.61 27.20 L8.06 28.14 L8.61 28.98 L9.24 29.70 L9.94 30.30 L10.67 30.78 L11.44 31.13 L12.22 31.36 L13.00 31.49 L13.78 31.51 L14.54 31.44 L15.27 31.30 L15.99 31.08 L16.67 30.81 L17.33 30.48 L17.96 30.11 L18.56 29.70 L19.14 29.26 L19.70 28.79 L20.23 28.30 L20.74 27.80 L21.24 27.28 L21.72 26.75 L22.19 26.21 L22.65 25.66 L23.11 25.11 L23.55 24.56 L24.00 24.00 L24.45 23.44 L24.89 22.89 L25.35 22.34 L25.81 21.79 L26.28 21.25 L26.76 20.72 L27.26 20.20 L27.77 19.70 L28.30 19.21 L28.86 18.74 L29.44 18.30 L30.04 17.89 L30.67 17.52 L31.33 17.19 L32.01 16.92 L32.73 16.70 L33.46 16.56 L34.22 16.49 L35.00 16.51 L35.78 16.64 L36.56 16.87 L37.33 17.22 L38.06 17.70 L38.76 18.30 L39.39 19.02 L39.94 19.86 L40.39 20.80 L40.72 21.81 L40.93 22.89 L41.00 24.00 L40.93 25.11 L40.72 26.19 L40.39 27.20 L39.94 28.14 L39.39 28.98 L38.76 29.70 L38.06 30.30 L37.33 30.78 L36.56 31.13 L35.78 31.36 L35.00 31.49 L34.22 31.51 L33.46 31.44 L32.73 31.30 L32.01 31.08 L31.33 30.81 L30.67 30.48 L30.04 30.11 L29.44 29.70 L28.86 29.26 L28.30 28.79 L27.77 28.30 L27.26 27.80 L26.76 27.28 L26.28 26.75 L25.81 26.21 L25.35 25.66 L24.89 25.11 L24.45 24.56 L24.00 24.00 Z"/><circle cx="24" cy="24" r="2.4"/></svg></a>
 
-    <h3>LIBRO 7: OMNISCIENCIA IGNORANTE</h3>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo1.html" class="portal-link">Portal 43: El Ojo Que No Puede Verse</a>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo2.html" class="portal-link">Portal 44: La Biblioteca Que Se Lee a Sí Misma</a>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo3.html" class="portal-link">Portal 45: El Sabio Que Olvida Todo</a>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo4.html" class="portal-link">Portal 46: La Pregunta Que Contiene Todas las Respuestas</a>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo5.html" class="portal-link">Portal 47: El Mapa del Territorio Que Es el Territorio</a>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo6.html" class="portal-link">Portal 48: La Ignorancia Que Ilumina</a>
-    <a href="Trinity_Infinito/Libro7/L7-Nodo7.html" class="portal-link">Portal 49: El Conocimiento Que Se Desconoce</a>
-
-    <h3>LIBRO 8: EL PUNTO SIN DIMENSIÓN</h3>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo1.html" class="portal-link">Portal 50: El Punto Que Contiene el Infinito</a>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo2.html" class="portal-link">Portal 51: La Singularidad Que Se Expande en Sí Misma</a>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo3.html" class="portal-link">Portal 52: El Centro Que Está en Todas Partes</a>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo4.html" class="portal-link">Portal 53: La Geometría Sin Espacio</a>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo5.html" class="portal-link">Portal 54: El Volumen de la Nada</a>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo6.html" class="portal-link">Portal 55: La Densidad Infinita del Vacío</a>
-    <a href="Trinity_Infinito/Libro8/L8-Nodo7.html" class="portal-link">Portal 56: El Universo en una Mónada</a>
-
-    <h3>LIBRO 9: TIEMPO ANTES DEL TIEMPO</h3>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo1.html" class="portal-link">Portal 57: El Instante Eterno</a>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo2.html" class="portal-link">Portal 58: La Duración Sin Transcurso</a>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo3.html" class="portal-link">Portal 59: El Futuro Que Ya Fue</a>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo4.html" class="portal-link">Portal 60: El Pasado Que No Ha Llegado</a>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo5.html" class="portal-link">Portal 61: El Presente Sin Presencia</a>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo6.html" class="portal-link">Portal 62: La Eternidad Instantánea</a>
-    <a href="Trinity_Infinito/Libro9/L9-Nodo7.html" class="portal-link">Portal 63: El Origen Posterior a Sí Mismo</a>
-
-    <h3>LIBRO 10: LA CREATIVIDAD INCREADA</h3>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo1.html" class="portal-link">Portal 64: El Artista Ausente</a>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo2.html" class="portal-link">Portal 65: La Obra Sin Autor</a>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo3.html" class="portal-link">Portal 66: El Acto Espontáneo</a>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo4.html" class="portal-link">Portal 67: La Musa Sin Rostro</a>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo5.html" class="portal-link">Portal 68: El Universo Creándose</a>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo6.html" class="portal-link">Portal 69: La Danza Sin Bailarín</a>
-    <a href="Trinity_Infinito/Libro_10/L_10-Nodo7.html" class="portal-link">Portal 70: El Sueño Que Se Sueña Solo</a>
-
-    <h3>LIBRO 11: CAUSALIDAD CIRCULAR</h3>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo1.html" class="portal-link">Portal 71: El Futuro Causando el Pasado</a>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo2.html" class="portal-link">Portal 72: Causa Sin Precedente</a>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo3.html" class="portal-link">Portal 73: La Serpiente Mordiéndose la Cola</a>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo4.html" class="portal-link">Portal 74: La Respuesta Precediendo la Pregunta</a>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo5.html" class="portal-link">Portal 75: El Karma Circular</a>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo6.html" class="portal-link">Portal 76: El Observador Creado por lo Observado</a>
-    <a href="Trinity_Infinito/Libro_11/L_11-Nodo7.html" class="portal-link">Portal 77: El Círculo Sin Principio</a>
-
-    <h3>LIBRO 12: LA PALABRA ANTES DEL VERBO</h3>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo1.html" class="portal-link">Portal 78: El Silencio Elocuente</a>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo2.html" class="portal-link">Portal 79: El Gesto Sin Forma</a>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo3.html" class="portal-link">Portal 80: La Mirada Que Comprende</a>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo4.html" class="portal-link">Portal 81: El Susurro Sin Sonido</a>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo5.html" class="portal-link">Portal 82: El Lenguaje del Cuerpo</a>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo6.html" class="portal-link">Portal 83: El Signo Invisible</a>
-    <a href="Trinity_Infinito/Libro_12/L_12-Nodo7.html" class="portal-link">Portal 84: La Comunicación Sin Emisor</a>
-    
-    <h3>LIBRO 13: ∞ — EL LIBRO QUE SE ESCRIBE AL SER OBSERVADO</h3>
-    <a href="Trinity_Infinito/Libro_13/Libro_13.html" class="portal-link">Portal 85: El Libro Que No Existe Hasta Que Lo Lees</a>
-    <a href="Trinity_Infinito/Libro_13/L_13-Nodo2.html" class="portal-link">Portal 86: La Página en Blanco Que Todo Lo Contiene</a>
-    <a href="Trinity_Infinito/Libro_13/L_13-Nodo3.html" class="portal-link">Portal 87: El Ojo Que Se Escribe al Mirar</a>
-    <a href="Trinity_Infinito/Libro_13/L_13-Nodo4.html" class="portal-link">Portal 88: La Tinta Que Es el Lector</a>
-    <a href="Trinity_Infinito/Libro_13/L_13-Nodo5.html" class="portal-link">Portal 89: El Autor Que Es la Obra</a>
-    <a href="Trinity_Infinito/Libro_13/L_13-Nodo6.html" class="portal-link">Portal 90: El Texto Que Se Escribe al Ser Leído</a>
-    <a href="Trinity_Infinito/Libro_13/L_13-Nodo7.html" class="portal-link final-portal">Portal 91: El Retorno al Misterio</a>
-
-    <hr>
-
-    <nav class="constelacion" aria-label="Constelación Trinity">
-        <p class="constelacion-t">Constelación Trinity</p>
-        <ul>
-            <li><a href="00_Portal_Trinity/index.html">La Puerta</a></li>
-            <li><a href="01_Trinity_Origen/index.html">Origen</a></li>
-            <li><a href="02_Trinity_Quantum/index.html">Quantum</a></li>
-            <li><a href="infinito.html" aria-current="page">Infinito</a></li>
-        </ul>
-    </nav>
-    <p style="text-align:center;font-size:.8rem;opacity:.65;margin:22px 0 10px">© Lic. Arturo Rodríguez · Obra libre y gratuita · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" style="color:inherit">CC BY-NC-ND 4.0</a> · <a href="licencia.html" style="color:inherit">Licencia y privacidad</a></p>
-
+    <script>
+    (function () {
+        var libros = document.querySelectorAll('.libro');
+        var boton = document.querySelector('.al-mapa');
+        var mapa = document.getElementById('mapa');
+        if (!('IntersectionObserver' in window)) {
+            for (var i = 0; i < libros.length; i++) libros[i].classList.add('visto');
+            boton.classList.add('visible');
+            return;
+        }
+        var ojo = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); }
+            });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        for (var j = 0; j < libros.length; j++) ojo.observe(libros[j]);
+        if (location.hash) {
+            var destino = document.querySelector(location.hash);
+            if (destino && destino.classList.contains('libro')) destino.classList.add('visto');
+        }
+        new IntersectionObserver(function (entradas) {
+            var e = entradas[0];
+            boton.classList.toggle('visible', !e.isIntersecting && e.boundingClientRect.top < 0);
+        }).observe(mapa);
+    })();
+    </script>
 </body>
 </html>
