@@ -1,1 +1,0 @@
-Movimientos con significado universal

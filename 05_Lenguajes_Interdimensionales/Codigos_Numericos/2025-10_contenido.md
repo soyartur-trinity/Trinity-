@@ -1,1 +1,0 @@
-Patrones matemáticos, secuencias akáshicas  
